@@ -74,14 +74,21 @@ async function newPage(context = browser.defaultBrowserContext()) {
 
     // Torna o app determinístico e captura downloads/pop-ups.
     await p.evaluateOnNewDocument(() => {
-        // Sorteios com semente fixa. A semente é reiniciada antes de cada
-        // sorteio, porque animações também consomem Math.random() em
-        // quantidades que variam com o tempo.
+        // Sorteios com semente fixa. O app usa crypto para sortear, mas
+        // aceita um gerador de teste em __PREMIOSHOW_TEST_RANDOM__. Esse
+        // gerador é separado do Math.random, que as animações consomem em
+        // quantidades que variam com o tempo; assim o sorteio não depende do
+        // ritmo das animações. A semente é reiniciada antes de cada sorteio.
         let seed = 12345;
+        let animSeed = 999;
         window.__reseed = (n) => { seed = n; };
-        Math.random = () => {
+        window.__PREMIOSHOW_TEST_RANDOM__ = () => {
             seed = (seed * 1664525 + 1013904223) % 4294967296;
             return seed / 4294967296;
+        };
+        Math.random = () => {
+            animSeed = (animSeed * 1664525 + 1013904223) % 4294967296;
+            return animSeed / 4294967296;
         };
         // Sem pop-up: o app cai no caminho de download, que capturamos abaixo.
         window.open = () => null;

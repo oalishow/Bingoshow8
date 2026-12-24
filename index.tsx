@@ -18,6 +18,8 @@ import { session } from './src/core/session';
 import { protectPasswordForCloud, checkCloudEventPassword } from './src/core/eventPassword';
 import { currentVersion, buildInfo, DYNAMIC_LETTERS, DYNAMIC_LETTERS_AJUDE, BINGO_CONFIG, roundColors, predefinedPrizes, winnerDisplayDuration } from './src/core/constants';
 import { escapeHtml, safeImageSrc } from './src/core/html';
+import { claimDocId } from './src/core/claims';
+import { randomIndex as secureRandomIndex, randomIntInclusive, randomToken, randomUUID } from './src/core/random';
 
 
 try {
@@ -651,7 +653,7 @@ const appStore = {
                                 // O evento pertence a outra conta (ou foi criado antes do login
                                 // ser obrigatório). Cria um evento novo para este organizador.
                                 const oldEventId = session.eventId;
-                                session.eventId = 'event-' + Math.random().toString(36).substring(2, 9) + Date.now().toString(36);
+                                session.eventId = 'event-' + randomToken(7) + Date.now().toString(36);
                                 this.state.appConfig.eventId = session.eventId;
                                 safeLocalStorage.setItem('bingo_persistent_event_id', session.eventId);
                                 (this as any)._lastSyncedGames = {};
@@ -4613,7 +4615,7 @@ Deseja MANTER o seu QR Code/Link atual para o público?
                     } else if (currentEventId) {
                         appStore.state.appConfig.eventId = currentEventId;
                     } else {
-                        appStore.state.appConfig.eventId = safeLocalStorage.getItem('bingo_persistent_event_id') || ('event-' + Math.random().toString(36).substring(2, 9) + Date.now().toString(36));
+                        appStore.state.appConfig.eventId = safeLocalStorage.getItem('bingo_persistent_event_id') || ('event-' + randomToken(7) + Date.now().toString(36));
                     }
                     
                     // Garante que a sincronização online esteja ativa
@@ -5389,7 +5391,7 @@ Deseja MANTER o seu QR Code/Link atual para o público?
                 autoCloseTimeout = setTimeout(closeModalAction, 3000);
             };
             
-            const randomIndex = Math.floor(Math.random() * availableNumbers.length);
+            const randomIndex = secureRandomIndex(availableNumbers.length);
             const drawnNumber = availableNumbers[randomIndex];
 
             session.spinTimeout = setTimeout(() => finishAnimation(drawnNumber), 4000);
@@ -7172,9 +7174,9 @@ Deseja MANTER o seu QR Code/Link atual para o público?
                     showAlert("Todos os números neste intervalo já foram sorteados!");
                     return;
                 }
-                finalNumber = availableNumbers[Math.floor(Math.random() * availableNumbers.length)];
+                finalNumber = availableNumbers[secureRandomIndex(availableNumbers.length)];
             } else {
-                finalNumber = Math.floor(Math.random() * (max - min + 1)) + min;
+                finalNumber = randomIntInclusive(min, max);
             }
 
             if (appStore.state.appConfig.enableSoundEffects) sounds.playClick();
@@ -7445,10 +7447,7 @@ function showRoundEditModal(gameNumber: string) {
 
         // --- Gerador e Verificador de Cartelas ---
         function generateUUID() {
-            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-                var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
-                return v.toString(16);
-            });
+            return randomUUID();
         }
         
         function generateSingleBingoCardNumbers(): number[][] {
@@ -7465,7 +7464,7 @@ function showRoundEditModal(gameNumber: string) {
                 const column: number[] = [];
                 const availableNumbers = Array.from({ length: config.max - config.min + 1 }, (_, i) => i + config.min);
                 for (let i = 0; i < config.count; i++) {
-                    const randomIndex = Math.floor(Math.random() * availableNumbers.length);
+                    const randomIndex = secureRandomIndex(availableNumbers.length);
                     column.push(availableNumbers.splice(randomIndex, 1)[0]);
                 }
                 card.push(column.sort((a, b) => a - b));
@@ -9347,7 +9346,7 @@ function showRoundEditModal(gameNumber: string) {
                     
                     try {
                         const activeGame = (window as any).currentActiveGame;
-                        const claimsRef = doc(session.db, `events/${cardEventId}/games/${activeGame}/bingoClaims`, uuid);
+                        const claimsRef = doc(session.db, `events/${cardEventId}/games/${activeGame}/bingoClaims`, claimDocId(uuid));
                         await setDoc(claimsRef, {
                             uuid,
                             series: cardData.series,
@@ -9648,7 +9647,7 @@ function showRoundEditModal(gameNumber: string) {
                 if (persistedId) {
                     appStore.state.appConfig.eventId = persistedId;
                 } else {
-                    appStore.state.appConfig.eventId = 'event-' + Math.random().toString(36).substring(2, 9) + Date.now().toString(36);
+                    appStore.state.appConfig.eventId = 'event-' + randomToken(7) + Date.now().toString(36);
                 }
                 appStore.debouncedSave();
             }

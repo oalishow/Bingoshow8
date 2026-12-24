@@ -9,12 +9,13 @@ function getLetterForNumber(number: number): string {
 
 import { initializeApp } from 'firebase/app';
 import { getAuth, signInAnonymously, GoogleAuthProvider, FacebookAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'firebase/auth';
-import { getFirestore, doc, onSnapshot, getDoc, collection, addDoc } from 'firebase/firestore';
+import { getFirestore, doc, onSnapshot, getDoc, collection, setDoc } from 'firebase/firestore';
 import QRCode from 'qrcode';
 import { registerSW } from 'virtual:pwa-register';
 import firebaseConfig from './firebase-applet-config.json';
 import './index.css';
 import { escapeHtml, safeImageSrc } from './src/core/html';
+import { claimDocId, getDeviceId } from './src/core/claims';
 
 // Auto reload on stale chunk or module load errors after app updates
 window.addEventListener('error', (event) => {
@@ -1611,7 +1612,7 @@ let attendeeUserData: any = null;
     
     onAuthStateChanged(auth, (user: any) => {
         // Fallback user if authentication is disabled (workaround for admin-restricted-operation)
-        user = user || { uid: 'public-attendee-' + Math.random().toString(36).substring(2, 9), displayName: 'Público', isAnonymous: true };
+        user = user || { uid: 'public-attendee-' + getDeviceId(), displayName: 'Público', isAnonymous: true };
         
         if (user && !user.isAnonymous) {
             attendeeAuthenticated = true;
@@ -1689,7 +1690,7 @@ let attendeeUserData: any = null;
         if (nameInput.value.trim().length > 0 && isValidCPF(cpfInput.value) && lgpdCheckbox.checked) {
             attendeeAuthenticated = true;
             attendeeUserData = {
-                uid: 'anon-' + Math.random().toString(36).substring(2, 9),
+                uid: 'anon-' + getDeviceId(),
                 isAnonymous: true, // We treat it as pseudo-authenticated for UI, real anonymous auth is active
                 displayName: nameInput.value.trim(),
                 cpf: cpfInput.value
@@ -1762,8 +1763,9 @@ let attendeeUserData: any = null;
             shoutBingoBtn.innerHTML = "⏳ ENVIANDO...";
             shoutBingoBtn.disabled = true;
 
-            await addDoc(claimsRef, {
-                uuid: 'public-' + attendeeUserData.uid,
+            const claimUuid = 'public-' + attendeeUserData.uid;
+            await setDoc(doc(claimsRef, claimDocId(claimUuid)), {
+                uuid: claimUuid,
                 series: 0,
                 name: attendeeUserData.displayName || 'Público',
                 cpf: attendeeUserData.cpf || cpfInput?.value || '',

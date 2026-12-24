@@ -26,6 +26,20 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/events/$(eventId));
     }
 
+    // Minuto atual (para limitar os pedidos de BINGO a um por minuto).
+    function claimMinute() {
+      return math.floor(request.time.toMillis() / 60000);
+    }
+
+    // O ID do pedido precisa ser "<uuid>_<minuto>", aceitando um minuto de
+    // diferença no relógio do aparelho. Como pedidos não podem ser
+    // regravados, cada aparelho ou cartela manda no máximo um por minuto.
+    function isValidClaimId(claimId, uuid) {
+      return claimId == uuid + '_' + string(claimMinute())
+        || claimId == uuid + '_' + string(claimMinute() - 1)
+        || claimId == uuid + '_' + string(claimMinute() + 1);
+    }
+
     function isEventHost(eventId) {
       return signedIn()
         && exists(/databases/$(database)/documents/events/$(eventId))
@@ -65,6 +79,7 @@ service cloud.firestore {
             && request.resource.data.uuid is string
             && request.resource.data.uuid.size() <= 128
             && request.resource.data.uuid.matches('^[A-Za-z0-9_-]+$')
+            && isValidClaimId(claimId, request.resource.data.uuid)
             && request.resource.data.series is int
             && request.resource.data.timestamp is int
             && (!('name' in request.resource.data)
@@ -87,10 +102,14 @@ service cloud.firestore {
       // Cartelas antigas, enviadas sem login (hostId "public-host"), podem ser
       // reenviadas pelo organizador logado, que passa a ser o dono delas.
       // Isso mantém válidos os QR Codes já impressos.
+      // Ao adotar uma cartela antiga, a série e os números não podem mudar,
+      // para ninguém trocar os números de uma cartela que já foi impressa.
       allow update: if signedIn()
         && request.resource.data.hostId == request.auth.uid
         && (resource.data.hostId == request.auth.uid
-            || resource.data.hostId == 'public-host');
+            || (resource.data.hostId == 'public-host'
+                && request.resource.data.series == resource.data.series
+                && request.resource.data.numbersString == resource.data.numbersString));
 
       allow delete: if isUid(resource.data.hostId);
     }
