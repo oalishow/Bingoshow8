@@ -14,6 +14,7 @@ import QRCode from 'qrcode';
 import { registerSW } from 'virtual:pwa-register';
 import firebaseConfig from './firebase-applet-config.json';
 import './index.css';
+import { escapeHtml, safeImageSrc } from './src/core/html';
 
 // Auto reload on stale chunk or module load errors after app updates
 window.addEventListener('error', (event) => {
@@ -282,10 +283,10 @@ async function initializeAttendeeApp() {
                 sponsorsSection.classList.remove('hidden');
                 sponsorsList.innerHTML = sponsorItems.map(sp => `
                     <div class="flex items-center gap-2.5 p-2 bg-brand-bg rounded-lg border border-brand-border/80 shadow-sm">
-                        ${sp.image ? `<img src="${sp.image}" alt="${sp.name}" class="w-8 h-8 object-contain rounded bg-white p-0.5" />` : `<div class="w-8 h-8 rounded-md bg-amber-500/10 dark:bg-amber-500/20 text-amber-500 flex items-center justify-center font-bold text-sm">🏢</div>`}
+                        ${sp.image ? `<img src="${safeImageSrc(sp.image)}" alt="${escapeHtml(sp.name)}" class="w-8 h-8 object-contain rounded bg-white p-0.5" />` : `<div class="w-8 h-8 rounded-md bg-amber-500/10 dark:bg-amber-500/20 text-amber-500 flex items-center justify-center font-bold text-sm">🏢</div>`}
                         <div class="flex flex-col min-w-0 flex-1">
-                            <span class="text-xs sm:text-sm font-black text-slate-800 dark:text-white truncate">${sp.name}</span>
-                            ${sp.type ? `<span class="text-[10px] font-bold text-amber-500 uppercase tracking-wider">${sp.type}</span>` : ''}
+                            <span class="text-xs sm:text-sm font-black text-slate-800 dark:text-white truncate">${escapeHtml(sp.name)}</span>
+                            ${sp.type ? `<span class="text-[10px] font-bold text-amber-500 uppercase tracking-wider">${escapeHtml(sp.type)}</span>` : ''}
                         </div>
                     </div>
                 `).join('');
@@ -296,7 +297,7 @@ async function initializeAttendeeApp() {
                 waitingSponsorsSection.classList.add('flex');
                 waitingSponsorsList.innerHTML = sponsorItems.map(sp => `
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-card/90 rounded-full border border-brand-border text-xs font-bold text-slate-700 dark:text-slate-200 shadow-sm">
-                        <span>🏢</span> ${sp.name}
+                        <span>🏢</span> ${escapeHtml(sp.name)}
                     </span>
                 `).join('');
             }
@@ -315,7 +316,7 @@ async function initializeAttendeeApp() {
                 }
                 if (badge) {
                     badge.className = 'mt-2 text-xs font-bold text-amber-500 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30 flex items-center gap-1.5 animate-bounce-in z-10';
-                    badge.innerHTML = `<span>🎁 Patrocinador:</span> <strong class="text-slate-800 dark:text-white">${numSponsor.name}</strong>`;
+                    badge.innerHTML = `<span>🎁 Patrocinador:</span> <strong class="text-slate-800 dark:text-white">${escapeHtml(numSponsor.name)}</strong>`;
                 }
             } else if (lastSponsorBadge) {
                 lastSponsorBadge.remove();
@@ -699,7 +700,7 @@ async function initializeAttendeeApp() {
                             const showNovaRodada = () => {
                                 const customLogo = config.customLogoBase64 || config.customLogo;
                                 if (customLogo) {
-                                    overlayIconEl.innerHTML = `<img src="${customLogo}" alt="Logo" class="h-24 w-auto object-contain drop-shadow-md" />`;
+                                    overlayIconEl.innerHTML = `<img src="${safeImageSrc(customLogo)}" alt="Logo" class="h-24 w-auto object-contain drop-shadow-md" />`;
                                 } else {
                                     overlayIconEl.textContent = "🎯";
                                 }
@@ -747,7 +748,7 @@ async function initializeAttendeeApp() {
                             }
 
                             if (lastWinner) {
-                                bingoOverlayMsgEl.innerHTML = `<span class="text-3xl font-black text-slate-800 dark:text-white">${lastWinner.name}</span><br/><span class="text-2xl text-yellow-500 dark:text-yellow-400 font-bold mt-3 block">${lastWinner.prize}</span>`;
+                                bingoOverlayMsgEl.innerHTML = `<span class="text-3xl font-black text-slate-800 dark:text-white">${escapeHtml(lastWinner.name)}</span><br/><span class="text-2xl text-yellow-500 dark:text-yellow-400 font-bold mt-3 block">${escapeHtml(lastWinner.prize)}</span>`;
                                 bingoOverlayEl.classList.remove("hidden");
                                 bingoOverlayEl.classList.add("flex");
                                 setTimeout(() => {
@@ -909,9 +910,9 @@ async function initializeAttendeeApp() {
                         const wonPrize3 = game && game.winners && game.winners.some((w: any) => w.bingoType === 'prize3');
 
                         const labels = state.appLabels || { prize1Label: '1º Prêmio', prize2Label: '2º Prêmio', prize3Label: '3º Prêmio' };
-                        if (game && game.prizes?.prize1) prizeParts.push(`<span class="opacity-70">${labels.prize1Label}:</span> <span class="${wonPrize1 ? 'line-through opacity-50' : ''}">${game.prizes.prize1}</span>`);
-                        if (game && game.prizes?.prize2) prizeParts.push(`<span class="opacity-70">${labels.prize2Label}:</span> <span class="${wonPrize2 ? 'line-through opacity-50' : ''}">${game.prizes.prize2}</span>`);
-                        if (game && game.prizes?.prize3) prizeParts.push(`<span class="opacity-70">${labels.prize3Label}:</span> <span class="${wonPrize3 ? 'line-through opacity-50' : ''}">${game.prizes.prize3}</span>`);
+                        if (game && game.prizes?.prize1) prizeParts.push(`<span class="opacity-70">${escapeHtml(labels.prize1Label)}:</span> <span class="${wonPrize1 ? 'line-through opacity-50' : ''}">${escapeHtml(game.prizes.prize1)}</span>`);
+                        if (game && game.prizes?.prize2) prizeParts.push(`<span class="opacity-70">${escapeHtml(labels.prize2Label)}:</span> <span class="${wonPrize2 ? 'line-through opacity-50' : ''}">${escapeHtml(game.prizes.prize2)}</span>`);
+                        if (game && game.prizes?.prize3) prizeParts.push(`<span class="opacity-70">${escapeHtml(labels.prize3Label)}:</span> <span class="${wonPrize3 ? 'line-through opacity-50' : ''}">${escapeHtml(game.prizes.prize3)}</span>`);
                         
                         if (prizeParts.length > 0) {
                             prizesEl.innerHTML = prizeParts.join(' &nbsp;|&nbsp; ');
@@ -1255,9 +1256,9 @@ function updateWinnersList(gamesData: any) {
         
         winnerCard.innerHTML = `
             <div>
-                 <p class="font-bold text-slate-800 dark:text-white text-lg">${winnerData.name}</p>
-                 <p class="text-sm font-semibold text-amber-500 dark:text-amber-400">${prizeText}</p>
-                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${gameName}</p>
+                 <p class="font-bold text-slate-800 dark:text-white text-lg">${escapeHtml(winnerData.name)}</p>
+                 <p class="text-sm font-semibold text-amber-500 dark:text-amber-400">${escapeHtml(prizeText)}</p>
+                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${escapeHtml(gameName)}</p>
             </div>
             <div class="text-3xl">🏆</div>
         `;

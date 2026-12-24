@@ -17,6 +17,7 @@ import { versionHistory } from './src/core/changelog';
 import { session } from './src/core/session';
 import { protectPasswordForCloud, checkCloudEventPassword } from './src/core/eventPassword';
 import { currentVersion, buildInfo, DYNAMIC_LETTERS, DYNAMIC_LETTERS_AJUDE, BINGO_CONFIG, roundColors, predefinedPrizes, winnerDisplayDuration } from './src/core/constants';
+import { escapeHtml, safeImageSrc } from './src/core/html';
 
 
 try {
@@ -1194,7 +1195,7 @@ function populateSettingsShortcutsTab() {
             return {
                 verification: `<div id="verification-modal-content" class="modal-content bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl max-w-7xl w-full text-center flex flex-col h-[90vh]">
                                    <div class="flex-shrink-0 flex justify-between items-center mb-2">
-                                       <h2 class="text-3xl font-bold text-gray-900 dark:text-white" data-label-key="verificationModalTitle">${appLabels.verificationModalTitle}</h2>
+                                       <h2 class="text-3xl font-bold text-gray-900 dark:text-white" data-label-key="verificationModalTitle">${escapeHtml(appLabels.verificationModalTitle)}</h2>
                                        <div class="flex items-center gap-2">
                                            <button id="zoom-out-btn-verification" class="bg-gray-200 dark:bg-gray-700 w-10 h-10 rounded-full font-bold text-2xl">-</button>
                                            <span id="verification-zoom-value" class="font-bold text-lg w-16 text-center">100%</span>
@@ -1207,10 +1208,10 @@ function populateSettingsShortcutsTab() {
                                        </div>
                                    </div>
                                    <div class="flex justify-center gap-4 flex-wrap mt-6 flex-shrink-0">
-                                       <button id="confirm-prize1-btn" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-8 rounded-full text-lg disabled:opacity-50 disabled:cursor-not-allowed">1: ${appLabels.prize1Label}</button>
-                                       <button id="confirm-prize2-btn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full text-lg disabled:opacity-50 disabled:cursor-not-allowed">2: ${appLabels.prize2Label}</button>
-                                       <button id="confirm-prize3-btn" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-8 rounded-full text-lg disabled:opacity-50 disabled:cursor-not-allowed">3: ${appLabels.prize3Label}</button>
-                                       <button id="reject-bingo-btn" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 rounded-full text-lg mt-2 sm:mt-0" data-label-key="verificationModalBackButton">${appLabels.verificationModalBackButton}</button>
+                                       <button id="confirm-prize1-btn" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-8 rounded-full text-lg disabled:opacity-50 disabled:cursor-not-allowed">1: ${escapeHtml(appLabels.prize1Label)}</button>
+                                       <button id="confirm-prize2-btn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full text-lg disabled:opacity-50 disabled:cursor-not-allowed">2: ${escapeHtml(appLabels.prize2Label)}</button>
+                                       <button id="confirm-prize3-btn" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-8 rounded-full text-lg disabled:opacity-50 disabled:cursor-not-allowed">3: ${escapeHtml(appLabels.prize3Label)}</button>
+                                       <button id="reject-bingo-btn" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 rounded-full text-lg mt-2 sm:mt-0" data-label-key="verificationModalBackButton">${escapeHtml(appLabels.verificationModalBackButton)}</button>
                                    </div>
                                </div>`,
                 floatingNumber: `<div class="modal-content text-center flex flex-col items-center justify-center p-4">
@@ -1224,8 +1225,8 @@ function populateSettingsShortcutsTab() {
                                            <button id="zoom-in-btn-floating" class="bg-gray-200 dark:bg-gray-700 w-10 h-10 rounded-full font-bold text-2xl">+</button>
                                        </div>
                                         <div class="flex items-center justify-center gap-4 mt-2">
-                                           <button id="cancel-floating-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-3 px-6 rounded-full text-base">${appLabels.modalBackButton}</button>
-                                           <button id="confirm-floating-btn" class="bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-6 rounded-full text-base">${appLabels.announceButton}</button>
+                                           <button id="cancel-floating-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-3 px-6 rounded-full text-base">${escapeHtml(appLabels.modalBackButton)}</button>
+                                           <button id="confirm-floating-btn" class="bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-6 rounded-full text-base">${escapeHtml(appLabels.announceButton)}</button>
                                        </div>
                                     </div>
                                 </div>`,
@@ -1273,8 +1274,8 @@ function populateSettingsShortcutsTab() {
                                            </div>
                                        </div>
                                         <div class="flex items-center justify-center gap-4 mt-2">
-                                           <button id="cancel-sponsor-display-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-3 px-6 rounded-full text-base">${appLabels.modalBackButton}</button>
-                                           <button id="confirm-sponsor-display-btn" class="bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-6 rounded-full text-base">${appLabels.announceButton}</button>
+                                           <button id="cancel-sponsor-display-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-3 px-6 rounded-full text-base">${escapeHtml(appLabels.modalBackButton)}</button>
+                                           <button id="confirm-sponsor-display-btn" class="bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-6 rounded-full text-base">${escapeHtml(appLabels.announceButton)}</button>
                                        </div>
                                     </div>
                                 </div>`,
@@ -1349,15 +1350,15 @@ function populateSettingsShortcutsTab() {
                                 <p id="game-text-winner" class="text-2xl font-bold text-sky-400"></p>
                                 <p id="prize-text-winner" class="text-3xl font-bold text-yellow-400 mt-1"></p>
                             </div>
-                            <input type="text" id="winner-name-input" placeholder="${appLabels.winnerModalNamePlaceholder}" class="w-full text-center text-2xl font-bold p-4 border-2 border-gray-300 dark:border-gray-600 bg-gray-200 dark:bg-gray-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
-                            <button id="register-winner-btn" class="mt-8 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-10 rounded-full text-xl">${appLabels.winnerModalRegisterButton}</button>
+                            <input type="text" id="winner-name-input" placeholder="${escapeHtml(appLabels.winnerModalNamePlaceholder)}" class="w-full text-center text-2xl font-bold p-4 border-2 border-gray-300 dark:border-gray-600 bg-gray-200 dark:bg-gray-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <button id="register-winner-btn" class="mt-8 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-10 rounded-full text-xl">${escapeHtml(appLabels.winnerModalRegisterButton)}</button>
                             <p class="text-xs text-slate-600 dark:text-slate-400 mt-4">Pressione ENTER para registrar ou ESC para cancelar</p>
                          </div>`,
-                alert: `<div class="modal-content bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl max-w-sm w-full text-center"><h2 class="text-2xl font-bold text-red-500 mb-4">${appLabels.alertModalTitle}</h2><p id="custom-alert-message" class="text-slate-700 dark:text-slate-300 text-lg"></p><button id="custom-alert-close-btn" class="mt-8 bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-full text-lg">${appLabels.alertModalOkButton}</button></div>`,
-                congrats: `<div class="modal-content bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-2xl max-w-2xl w-full text-center relative border-2 border-amber-400/40"><h2 class="text-5xl font-black text-yellow-400">${appLabels.congratsModalTitle}</h2><div id="congrats-winner-name" contenteditable="true" class="text-4xl font-bold text-gray-900 dark:text-white my-3 focus:outline-none focus:ring-2 ring-amber-500 rounded-lg px-2"></div><div id="congrats-prize-value" contenteditable="true" class="text-2xl text-slate-700 dark:text-slate-300 mb-3 focus:outline-none focus:ring-2 ring-amber-500 rounded-lg px-2"></div><div id="congrats-cartela-badge" class="hidden mb-3 inline-block bg-purple-600 text-white font-black text-xl px-5 py-1.5 rounded-xl shadow-lg"></div><div id="congrats-sponsor-container" class="hidden my-3 p-4 bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-400/70 rounded-2xl flex items-center justify-center gap-4 text-left shadow-md"><img id="congrats-sponsor-img" src="" class="h-16 max-w-[130px] object-contain rounded-lg bg-white/10 p-1 border border-amber-400/50 shadow hidden" alt="Patrocinador" /><div class="flex flex-col justify-center"><span class="text-xs font-black uppercase text-amber-600 dark:text-amber-400 tracking-wider">🎁 Patrocinador / Gratificação</span><span id="congrats-sponsor-name" class="text-xl sm:text-2xl font-black text-slate-800 dark:text-white leading-tight"></span></div></div><p class="text-xl text-sky-400 dark:text-sky-300 mt-2">${appLabels.congratsModalMessage}</p><button id="close-congrats-modal-btn" class="mt-6 bg-slate-600 hover:bg-slate-700 text-white font-bold py-3 px-8 rounded-full text-lg cursor-pointer">${appLabels.congratsModalCloseButton}</button></div>`,
+                alert: `<div class="modal-content bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl max-w-sm w-full text-center"><h2 class="text-2xl font-bold text-red-500 mb-4">${escapeHtml(appLabels.alertModalTitle)}</h2><p id="custom-alert-message" class="text-slate-700 dark:text-slate-300 text-lg"></p><button id="custom-alert-close-btn" class="mt-8 bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-full text-lg">${escapeHtml(appLabels.alertModalOkButton)}</button></div>`,
+                congrats: `<div class="modal-content bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-2xl max-w-2xl w-full text-center relative border-2 border-amber-400/40"><h2 class="text-5xl font-black text-yellow-400">${escapeHtml(appLabels.congratsModalTitle)}</h2><div id="congrats-winner-name" contenteditable="true" class="text-4xl font-bold text-gray-900 dark:text-white my-3 focus:outline-none focus:ring-2 ring-amber-500 rounded-lg px-2"></div><div id="congrats-prize-value" contenteditable="true" class="text-2xl text-slate-700 dark:text-slate-300 mb-3 focus:outline-none focus:ring-2 ring-amber-500 rounded-lg px-2"></div><div id="congrats-cartela-badge" class="hidden mb-3 inline-block bg-purple-600 text-white font-black text-xl px-5 py-1.5 rounded-xl shadow-lg"></div><div id="congrats-sponsor-container" class="hidden my-3 p-4 bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-400/70 rounded-2xl flex items-center justify-center gap-4 text-left shadow-md"><img id="congrats-sponsor-img" src="" class="h-16 max-w-[130px] object-contain rounded-lg bg-white/10 p-1 border border-amber-400/50 shadow hidden" alt="Patrocinador" /><div class="flex flex-col justify-center"><span class="text-xs font-black uppercase text-amber-600 dark:text-amber-400 tracking-wider">🎁 Patrocinador / Gratificação</span><span id="congrats-sponsor-name" class="text-xl sm:text-2xl font-black text-slate-800 dark:text-white leading-tight"></span></div></div><p class="text-xl text-sky-400 dark:text-sky-300 mt-2">${escapeHtml(appLabels.congratsModalMessage)}</p><button id="close-congrats-modal-btn" class="mt-6 bg-slate-600 hover:bg-slate-700 text-white font-bold py-3 px-8 rounded-full text-lg cursor-pointer">${escapeHtml(appLabels.congratsModalCloseButton)}</button></div>`,
                 eventBreak: `<div class="modal-content bg-white dark:bg-gray-800/90 backdrop-blur-sm p-8 rounded-2xl shadow-2xl w-full h-full text-center flex flex-col justify-between">
                                 <header class="flex-shrink-0">
-                                    <h2 id="event-break-title" class="text-6xl font-black text-sky-600 dark:text-sky-400">${appLabels.intervalModalTitle}</h2>
+                                    <h2 id="event-break-title" class="text-6xl font-black text-sky-600 dark:text-sky-400">${escapeHtml(appLabels.intervalModalTitle)}</h2>
                                 </header>
                                 <main class="flex-grow my-8 grid grid-cols-1 md:grid-cols-2 gap-8 overflow-hidden relative z-10 min-h-0">
                                     <div id="break-left-column" class="flex flex-col items-center bg-black/5 dark:bg-black/20 p-6 rounded-xl h-full overflow-hidden min-h-0">
@@ -1386,7 +1387,7 @@ function populateSettingsShortcutsTab() {
                                             </svg>
                                             <span>📱 QR Code (Ao Vivo / PIX)</span>
                                         </button>
-                                        <button id="close-break-modal-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-3 px-8 rounded-full text-lg cursor-pointer">${appLabels.modalBackButton}</button>
+                                        <button id="close-break-modal-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-3 px-8 rounded-full text-lg cursor-pointer">${escapeHtml(appLabels.modalBackButton)}</button>
                                     </div>
                                 </footer>
                              </div>`,
@@ -1453,25 +1454,25 @@ function populateSettingsShortcutsTab() {
         </button>
     </div>
 </div>`,
-                menuEdit: `<div class="modal-content bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl max-w-lg w-full"><h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">${appLabels.menuEditModalTitle}</h2><p class="text-slate-600 dark:text-slate-400 mb-4">${appLabels.menuEditModalDescription}</p><textarea id="menu-textarea" class="w-full h-48 bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-white p-3 border border-slate-300 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"></textarea><div class="flex justify-end gap-4 mt-4"><button id="cancel-menu-edit-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-full">${appLabels.modalCancelButton}</button><button id="save-menu-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-6 rounded-full">${appLabels.modalSaveButton}</button></div></div>`,
-                winnerEdit: `<div class="modal-content bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl max-w-lg w-full"><h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">${appLabels.winnerEditModalTitle}</h2><div class="space-y-4"><input type="text" id="edit-winner-name" placeholder="${appLabels.winnerEditModalNamePlaceholder}" class="w-full text-center text-xl font-bold p-3 border-2 border-slate-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"><input type="text" id="edit-winner-prize" placeholder="${appLabels.winnerEditModalPrizePlaceholder}" class="w-full text-center text-xl font-bold p-3 border-2 border-slate-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"></div><div class="flex justify-between items-center mt-8 gap-4"><button id="remove-winner-btn" class="bg-red-700 hover:bg-red-800 text-white font-bold py-2 px-6 rounded-full">${appLabels.winnerEditModalRemoveButton}</button><div><button id="cancel-winner-edit-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-full">${appLabels.modalCancelButton}</button><button id="save-winner-changes-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-6 rounded-full ml-2">${appLabels.modalSaveButton}</button></div></div></div>`,
-                deleteConfirm: `<div class="modal-content bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl max-w-sm w-full text-center"><h2 class="text-2xl font-bold text-yellow-400 mb-4">${appLabels.deleteConfirmModalTitle}</h2><p id="delete-confirm-message" class="text-slate-700 dark:text-slate-300 text-lg mb-8"></p><div class="flex justify-center gap-4"><button id="cancel-delete-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-full text-lg">${appLabels.modalCancelButton}</button><button id="confirm-delete-btn" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-6 rounded-full text-lg">${appLabels.deleteConfirmModalDeleteButton}</button></div></div>`,
+                menuEdit: `<div class="modal-content bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl max-w-lg w-full"><h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">${escapeHtml(appLabels.menuEditModalTitle)}</h2><p class="text-slate-600 dark:text-slate-400 mb-4">${escapeHtml(appLabels.menuEditModalDescription)}</p><textarea id="menu-textarea" class="w-full h-48 bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-white p-3 border border-slate-300 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"></textarea><div class="flex justify-end gap-4 mt-4"><button id="cancel-menu-edit-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-full">${escapeHtml(appLabels.modalCancelButton)}</button><button id="save-menu-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-6 rounded-full">${escapeHtml(appLabels.modalSaveButton)}</button></div></div>`,
+                winnerEdit: `<div class="modal-content bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl max-w-lg w-full"><h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">${escapeHtml(appLabels.winnerEditModalTitle)}</h2><div class="space-y-4"><input type="text" id="edit-winner-name" placeholder="${escapeHtml(appLabels.winnerEditModalNamePlaceholder)}" class="w-full text-center text-xl font-bold p-3 border-2 border-slate-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"><input type="text" id="edit-winner-prize" placeholder="${escapeHtml(appLabels.winnerEditModalPrizePlaceholder)}" class="w-full text-center text-xl font-bold p-3 border-2 border-slate-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"></div><div class="flex justify-between items-center mt-8 gap-4"><button id="remove-winner-btn" class="bg-red-700 hover:bg-red-800 text-white font-bold py-2 px-6 rounded-full">${escapeHtml(appLabels.winnerEditModalRemoveButton)}</button><div><button id="cancel-winner-edit-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-full">${escapeHtml(appLabels.modalCancelButton)}</button><button id="save-winner-changes-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-6 rounded-full ml-2">${escapeHtml(appLabels.modalSaveButton)}</button></div></div></div>`,
+                deleteConfirm: `<div class="modal-content bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl max-w-sm w-full text-center"><h2 class="text-2xl font-bold text-yellow-400 mb-4">${escapeHtml(appLabels.deleteConfirmModalTitle)}</h2><p id="delete-confirm-message" class="text-slate-700 dark:text-slate-300 text-lg mb-8"></p><div class="flex justify-center gap-4"><button id="cancel-delete-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-full text-lg">${escapeHtml(appLabels.modalCancelButton)}</button><button id="confirm-delete-btn" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-6 rounded-full text-lg">${escapeHtml(appLabels.deleteConfirmModalDeleteButton)}</button></div></div>`,
                 clearRoundConfirm: `<div class="modal-content bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-3xl shadow-2xl max-w-sm w-full text-center border-2 border-yellow-500/40">
                                         <div class="w-16 h-16 bg-yellow-100 dark:bg-yellow-900/40 text-yellow-600 dark:text-yellow-400 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl shadow-inner">
                                             🧹
                                         </div>
-                                        <h2 class="text-2xl font-black text-yellow-500 mb-2" data-label-key="clearRoundConfirmTitle">${appLabels.clearRoundConfirmTitle}</h2>
-                                        <p class="text-slate-700 dark:text-slate-300 text-sm sm:text-base mb-6 leading-relaxed" data-label-key="clearRoundConfirmMessage">${appLabels.clearRoundConfirmMessage}</p>
+                                        <h2 class="text-2xl font-black text-yellow-500 mb-2" data-label-key="clearRoundConfirmTitle">${escapeHtml(appLabels.clearRoundConfirmTitle)}</h2>
+                                        <p class="text-slate-700 dark:text-slate-300 text-sm sm:text-base mb-6 leading-relaxed" data-label-key="clearRoundConfirmMessage">${escapeHtml(appLabels.clearRoundConfirmMessage)}</p>
                                         <div class="flex justify-center gap-3">
-                                            <button id="cancel-clear-round-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2.5 px-5 rounded-xl text-sm transition cursor-pointer" data-label-key="clearRoundCancelButton">${appLabels.clearRoundCancelButton}</button>
-                                            <button id="confirm-clear-round-btn" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2.5 px-5 rounded-xl text-sm transition shadow-lg cursor-pointer" data-label-key="clearRoundConfirmButton">${appLabels.clearRoundConfirmButton}</button>
+                                            <button id="cancel-clear-round-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2.5 px-5 rounded-xl text-sm transition cursor-pointer" data-label-key="clearRoundCancelButton">${escapeHtml(appLabels.clearRoundCancelButton)}</button>
+                                            <button id="confirm-clear-round-btn" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2.5 px-5 rounded-xl text-sm transition shadow-lg cursor-pointer" data-label-key="clearRoundConfirmButton">${escapeHtml(appLabels.clearRoundConfirmButton)}</button>
                                         </div>
                                     </div>`,
-                proofOptions: `<div class="modal-content bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl max-w-md w-full"><h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">${appLabels.proofOptionsModalTitle}</h2><p class="text-slate-600 dark:text-slate-400 mb-4">${appLabels.proofOptionsModalDescription}</p><div id="proof-options-list" class="space-y-2 max-h-60 overflow-y-auto mb-4"></div><div class="mb-6"><label for="proof-signer-name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Responsável pela Assinatura</label><input type="text" id="proof-signer-name" placeholder="Ex: João da Silva" class="w-full bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-white p-2 rounded-lg border border-slate-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 outline-none"></div><div class="flex justify-end gap-4 mt-6"><button id="cancel-proof-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-full">${appLabels.modalCancelButton}</button><button id="generate-selected-proof-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-full">${appLabels.proofOptionsModalGenerateButton}</button></div></div>`,
-                spinningWheel: `<div class="w-full h-full max-w-3xl max-h-[40rem] relative flex items-center justify-center"><div id="bingo-cage" class="w-full h-full absolute spinning-cage"><div id="number-cyclone" class="absolute w-full h-full transform-gpu"></div><div class="absolute w-full h-full border-8 border-gray-500 rounded-full" style="transform: rotateY(0deg) translateZ(0px);"></div><div class="absolute w-full h-full border-8 border-gray-500 rounded-full" style="transform: rotateY(30deg) translateZ(0px);"></div><div class="absolute w-full h-full border-8 border-gray-500 rounded-full" style="transform: rotateY(60deg) translateZ(0px);"></div><div class="absolute w-full h-full border-8 border-gray-500 rounded-full" style="transform: rotateY(90deg) translateZ(0px);"></div><div class="absolute w-full h-full border-8 border-gray-500 rounded-full" style="transform: rotateY(120deg) translateZ(0px);"></div><div class="absolute w-full h-full border-8 border-gray-500 rounded-full" style="transform: rotateY(150deg) translateZ(0px);"></div></div><div id="drawn-ball-container" class="z-10 opacity-0"></div></div><div class="absolute bottom-10 flex gap-4"><button id="skip-animation-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-full text-lg">${appLabels.spinningWheelSkipButton}</button><button id="close-drawn-btn" class="hidden bg-sky-600 hover:bg-sky-700 text-white font-bold py-2 px-6 rounded-full text-lg">${appLabels.modalBackButton}</button></div>`,
-                resetConfirm: `<div class="modal-content bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-3xl shadow-2xl max-w-md w-full text-center border-2 border-red-500/30"><div class="w-16 h-16 bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl shadow-inner">⚠️</div><h2 class="text-2xl font-black text-red-600 dark:text-red-400 mb-2">${appLabels.resetConfirmModalTitle}</h2><p class="text-slate-700 dark:text-slate-300 text-sm sm:text-base mb-4 leading-relaxed">${appLabels.resetConfirmModalMessage}</p><div class="bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700/60 rounded-2xl p-4 mb-6 text-left shadow-sm"><div class="flex items-start gap-2.5"><span class="text-xl leading-none">🛡️</span><div><h4 class="text-xs font-black uppercase tracking-wider text-amber-900 dark:text-amber-300 mb-1">Aviso Importante: Faça um Backup</h4><p class="text-xs text-amber-800 dark:text-amber-400 leading-snug">Para não perder suas configurações, rodadas e patrocinadores, salve uma cópia de segurança antes de apagar tudo.</p><button type="button" id="backup-before-reset-btn" class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg shadow transition cursor-pointer">💾 Baixar Backup (Salvar no PC)</button></div></div></div><div class="flex flex-col sm:flex-row justify-center gap-3"><button id="cancel-reset-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2.5 px-5 rounded-xl text-sm transition cursor-pointer">${appLabels.modalCancelButton}</button><button id="confirm-reset-btn" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-5 rounded-xl text-sm transition shadow-lg cursor-pointer">${appLabels.resetConfirmModalConfirmButton}</button></div></div>`,
+                proofOptions: `<div class="modal-content bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl max-w-md w-full"><h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">${escapeHtml(appLabels.proofOptionsModalTitle)}</h2><p class="text-slate-600 dark:text-slate-400 mb-4">${escapeHtml(appLabels.proofOptionsModalDescription)}</p><div id="proof-options-list" class="space-y-2 max-h-60 overflow-y-auto mb-4"></div><div class="mb-6"><label for="proof-signer-name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Responsável pela Assinatura</label><input type="text" id="proof-signer-name" placeholder="Ex: João da Silva" class="w-full bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-white p-2 rounded-lg border border-slate-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 outline-none"></div><div class="flex justify-end gap-4 mt-6"><button id="cancel-proof-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-full">${escapeHtml(appLabels.modalCancelButton)}</button><button id="generate-selected-proof-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-full">${escapeHtml(appLabels.proofOptionsModalGenerateButton)}</button></div></div>`,
+                spinningWheel: `<div class="w-full h-full max-w-3xl max-h-[40rem] relative flex items-center justify-center"><div id="bingo-cage" class="w-full h-full absolute spinning-cage"><div id="number-cyclone" class="absolute w-full h-full transform-gpu"></div><div class="absolute w-full h-full border-8 border-gray-500 rounded-full" style="transform: rotateY(0deg) translateZ(0px);"></div><div class="absolute w-full h-full border-8 border-gray-500 rounded-full" style="transform: rotateY(30deg) translateZ(0px);"></div><div class="absolute w-full h-full border-8 border-gray-500 rounded-full" style="transform: rotateY(60deg) translateZ(0px);"></div><div class="absolute w-full h-full border-8 border-gray-500 rounded-full" style="transform: rotateY(90deg) translateZ(0px);"></div><div class="absolute w-full h-full border-8 border-gray-500 rounded-full" style="transform: rotateY(120deg) translateZ(0px);"></div><div class="absolute w-full h-full border-8 border-gray-500 rounded-full" style="transform: rotateY(150deg) translateZ(0px);"></div></div><div id="drawn-ball-container" class="z-10 opacity-0"></div></div><div class="absolute bottom-10 flex gap-4"><button id="skip-animation-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-full text-lg">${escapeHtml(appLabels.spinningWheelSkipButton)}</button><button id="close-drawn-btn" class="hidden bg-sky-600 hover:bg-sky-700 text-white font-bold py-2 px-6 rounded-full text-lg">${escapeHtml(appLabels.modalBackButton)}</button></div>`,
+                resetConfirm: `<div class="modal-content bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-3xl shadow-2xl max-w-md w-full text-center border-2 border-red-500/30"><div class="w-16 h-16 bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl shadow-inner">⚠️</div><h2 class="text-2xl font-black text-red-600 dark:text-red-400 mb-2">${escapeHtml(appLabels.resetConfirmModalTitle)}</h2><p class="text-slate-700 dark:text-slate-300 text-sm sm:text-base mb-4 leading-relaxed">${escapeHtml(appLabels.resetConfirmModalMessage)}</p><div class="bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700/60 rounded-2xl p-4 mb-6 text-left shadow-sm"><div class="flex items-start gap-2.5"><span class="text-xl leading-none">🛡️</span><div><h4 class="text-xs font-black uppercase tracking-wider text-amber-900 dark:text-amber-300 mb-1">Aviso Importante: Faça um Backup</h4><p class="text-xs text-amber-800 dark:text-amber-400 leading-snug">Para não perder suas configurações, rodadas e patrocinadores, salve uma cópia de segurança antes de apagar tudo.</p><button type="button" id="backup-before-reset-btn" class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg shadow transition cursor-pointer">💾 Baixar Backup (Salvar no PC)</button></div></div></div><div class="flex flex-col sm:flex-row justify-center gap-3"><button id="cancel-reset-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2.5 px-5 rounded-xl text-sm transition cursor-pointer">${escapeHtml(appLabels.modalCancelButton)}</button><button id="confirm-reset-btn" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-5 rounded-xl text-sm transition shadow-lg cursor-pointer">${escapeHtml(appLabels.resetConfirmModalConfirmButton)}</button></div></div>`,
                 drawnPrizes: `<div class="modal-content bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl max-w-2xl w-full text-center flex flex-col h-[70vh]">
-                                <h2 id="drawn-prizes-title" class="text-3xl font-bold text-gray-900 dark:text-white flex-shrink-0">${appLabels.drawnPrizesModalTitle}</h2>
+                                <h2 id="drawn-prizes-title" class="text-3xl font-bold text-gray-900 dark:text-white flex-shrink-0">${escapeHtml(appLabels.drawnPrizesModalTitle)}</h2>
                                 <p id="drawn-prizes-subtitle" class="text-xl font-bold text-amber-400 mb-4 flex-shrink-0"></p>
                                 
                                 <div class="mb-6 flex-shrink-0">
@@ -1492,16 +1493,16 @@ function populateSettingsShortcutsTab() {
                                 </div>
                                 
                                 <div class="flex justify-center gap-4 mt-6 flex-shrink-0">
-                                    <button id="close-drawn-prizes-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-3 px-8 rounded-full text-lg cursor-pointer">${appLabels.modalCloseButton}</button>
+                                    <button id="close-drawn-prizes-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-3 px-8 rounded-full text-lg cursor-pointer">${escapeHtml(appLabels.modalCloseButton)}</button>
                                 </div>
                              </div>`,
                 donation: `<div class="modal-content bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-2xl shadow-2xl max-w-sm w-full text-center">
                                 <div class="w-12 h-12 bg-amber-100 dark:bg-amber-900/40 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">🤝</div>
-                                <h2 id="institution-pix-title" class="text-2xl sm:text-3xl font-black text-amber-500 dark:text-amber-400 mb-2">${appLabels.donationModalTitle}</h2>
-                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4">${appLabels.donationModalDescription}</p>
+                                <h2 id="institution-pix-title" class="text-2xl sm:text-3xl font-black text-amber-500 dark:text-amber-400 mb-2">${escapeHtml(appLabels.donationModalTitle)}</h2>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4">${escapeHtml(appLabels.donationModalDescription)}</p>
                                 <div class="space-y-4 text-left">
                                     <div class="pt-2 border-t border-slate-200 dark:border-gray-700">
-                                        <p class="text-xs sm:text-sm font-bold text-gray-900 dark:text-white mb-2 text-center">${appLabels.donationModalPixLabel}</p>
+                                        <p class="text-xs sm:text-sm font-bold text-gray-900 dark:text-white mb-2 text-center">${escapeHtml(appLabels.donationModalPixLabel)}</p>
                                         <div class="flex flex-col items-center">
                                             <div class="bg-white p-2 rounded-xl shadow border border-slate-200 dark:border-gray-700 mb-3 flex items-center justify-center min-h-[140px] w-[150px]">
                                                 <img id="institution-pix-qr-img" src="" alt="QR Code PIX" class="w-32 h-32 object-contain hidden" />
@@ -1510,14 +1511,14 @@ function populateSettingsShortcutsTab() {
                                                 </div>
                                             </div>
                                             <div id="pix-key-display" contenteditable="false" class="w-full bg-slate-100 dark:bg-gray-700 text-slate-800 dark:text-white p-2.5 rounded-lg text-center text-xs font-mono select-all cursor-text border border-slate-200 dark:border-gray-600 truncate mb-2"></div>
-                                            <button id="copy-pix-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-lg text-xs transition-all shadow flex items-center justify-center gap-1.5 cursor-pointer">${appLabels.donationModalCopyButton}</button>
+                                            <button id="copy-pix-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-lg text-xs transition-all shadow flex items-center justify-center gap-1.5 cursor-pointer">${escapeHtml(appLabels.donationModalCopyButton)}</button>
                                         </div>
                                     </div>
                                 </div>
-                                <button id="close-donation-btn" class="mt-6 bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-full text-base cursor-pointer shadow">${appLabels.modalCloseButton}</button>
+                                <button id="close-donation-btn" class="mt-6 bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-full text-base cursor-pointer shadow">${escapeHtml(appLabels.modalCloseButton)}</button>
                              </div>`,
                 finalWinners: `<div class="modal-content bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-2xl shadow-2xl max-w-5xl w-full text-center h-[95vh] flex flex-col justify-between overflow-y-auto">
-                                <h2 id="end-title" class="text-4xl sm:text-5xl font-black text-yellow-400 mb-3 flex-shrink-0 [-webkit-text-stroke:2px_#b45309] drop-shadow-md">${appLabels.finalWinnersModalTitle}</h2>
+                                <h2 id="end-title" class="text-4xl sm:text-5xl font-black text-yellow-400 mb-3 flex-shrink-0 [-webkit-text-stroke:2px_#b45309] drop-shadow-md">${escapeHtml(appLabels.finalWinnersModalTitle)}</h2>
                                 <div id="end-winner-display" class="flex-grow flex items-center justify-center p-2 min-h-[140px]">
                                     <div id="current-winner-card" class="bg-gray-200 dark:bg-gray-700 p-6 sm:p-8 rounded-xl shadow-2xl w-full max-w-2xl text-center transform scale-90 opacity-0 transition-all duration-500"></div>
                                 </div>
@@ -1546,18 +1547,18 @@ function populateSettingsShortcutsTab() {
                                 </div>
                                 <div class="mt-2 flex flex-col items-center gap-2 flex-shrink-0">
                                     <div class="flex justify-center gap-4 w-full max-w-md">
-                                        <button id="generate-proof-final-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-8 rounded-full text-base cursor-pointer shadow">${appLabels.finalWinnersModalProofButton}</button>
-                                        <button id="close-final-modal-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-8 rounded-full text-base cursor-pointer shadow">${appLabels.modalCloseButton}</button>
+                                        <button id="generate-proof-final-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-8 rounded-full text-base cursor-pointer shadow">${escapeHtml(appLabels.finalWinnersModalProofButton)}</button>
+                                        <button id="close-final-modal-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-8 rounded-full text-base cursor-pointer shadow">${escapeHtml(appLabels.modalCloseButton)}</button>
                                     </div>
-                                    <button id="donation-final-btn" class="mt-1 bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-lg text-xs transition-all shadow w-full max-w-xs cursor-pointer">${appLabels.finalWinnersModalSupportButton}</button>
+                                    <button id="donation-final-btn" class="mt-1 bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-lg text-xs transition-all shadow w-full max-w-xs cursor-pointer">${escapeHtml(appLabels.finalWinnersModalSupportButton)}</button>
                                 </div>
                                </div>`,
                 changelog: `<div class="modal-content bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl max-w-2xl w-full flex flex-col h-[90vh]">
-                               <h2 class="text-3xl font-black text-gray-900 dark:text-white mb-2 flex-shrink-0">${appLabels.changelogModalTitle}</h2>
-                               <p class="text-xl font-bold text-sky-400 mb-4 flex-shrink-0">${appLabels.changelogModalCurrentVersionLabel} ${currentVersion}</p>
+                               <h2 class="text-3xl font-black text-gray-900 dark:text-white mb-2 flex-shrink-0">${escapeHtml(appLabels.changelogModalTitle)}</h2>
+                               <p class="text-xl font-bold text-sky-400 mb-4 flex-shrink-0">${escapeHtml(appLabels.changelogModalCurrentVersionLabel)} ${currentVersion}</p>
                                <div id="version-history-content" class="flex-grow w-full bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-white p-4 rounded-lg overflow-y-auto text-sm leading-snug"></div>
                                <div class="flex justify-end gap-4 mt-4 flex-shrink-0">
-                                   <button id="close-changelog-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-full">${appLabels.modalCloseButton}</button>
+                                   <button id="close-changelog-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-full">${escapeHtml(appLabels.modalCloseButton)}</button>
                                </div>
                            </div>`,
                 loadOptions: `<div class="modal-content bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl max-w-sm w-full text-center">
@@ -1570,7 +1571,7 @@ function populateSettingsShortcutsTab() {
                             ☁️ Carregar da Nuvem (ID)
                         </button>
                     </div>
-                    <button id="close-load-options-btn" class="mt-8 bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-full text-lg">${appLabels.modalCloseButton}</button>
+                    <button id="close-load-options-btn" class="mt-8 bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-full text-lg">${escapeHtml(appLabels.modalCloseButton)}</button>
                 </div>`,
                 loadCloudPrompt: `<div class="modal-content bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl max-w-sm w-full text-center">
                     <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Carregar Evento</h2>
@@ -1583,14 +1584,14 @@ function populateSettingsShortcutsTab() {
                     </div>
                 </div>`,
                 settings: `<div class="modal-content bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl max-w-4xl w-full">
-                    <h2 class="text-3xl font-black text-amber-400 mb-4">${appLabels.settingsModalTitle}</h2>
+                    <h2 class="text-3xl font-black text-amber-400 mb-4">${escapeHtml(appLabels.settingsModalTitle)}</h2>
                     
                     <div class="border-b border-gray-700 mb-4">
                         <nav class="-mb-px flex space-x-8" aria-label="Tabs">
-                            <button id="tab-appearance" class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-lg border-sky-500 text-sky-400">${appLabels.settingsTabAppearance}</button>
-                            <button id="tab-sponsors" class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-lg border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500">${appLabels.settingsTabSponsors}</button>
-                            <button id="tab-labels" class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-lg border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500">${appLabels.settingsTabLabels}</button>
-                            <button id="tab-shortcuts" class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-lg border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500">${appLabels.settingsTabShortcuts}</button>
+                            <button id="tab-appearance" class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-lg border-sky-500 text-sky-400">${escapeHtml(appLabels.settingsTabAppearance)}</button>
+                            <button id="tab-sponsors" class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-lg border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500">${escapeHtml(appLabels.settingsTabSponsors)}</button>
+                            <button id="tab-labels" class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-lg border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500">${escapeHtml(appLabels.settingsTabLabels)}</button>
+                            <button id="tab-shortcuts" class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-lg border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500">${escapeHtml(appLabels.settingsTabShortcuts)}</button>
                             <button id="tab-security" class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-lg border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500">Segurança</button>
                         </nav>
                     </div>
@@ -1607,8 +1608,8 @@ function populateSettingsShortcutsTab() {
                                 <input type="text" id="app-name-input" class="w-full bg-white dark:bg-gray-800 text-slate-800 dark:text-gray-100 border border-gray-300 dark:border-gray-600 rounded px-3 py-2 focus:outline-none focus:border-indigo-500" placeholder="PrêmioShow">
                            </div>
                            <div class="border-b border-gray-700 pb-6">
-                                <label class="block text-xl font-bold text-slate-700 dark:text-slate-300 mb-2">${appLabels.settingsLogoTitle}</label>
-                                <p class="text-xs text-slate-600 dark:text-slate-400 mb-4">${appLabels.settingsLogoDescription}</p>
+                                <label class="block text-xl font-bold text-slate-700 dark:text-slate-300 mb-2">${escapeHtml(appLabels.settingsLogoTitle)}</label>
+                                <p class="text-xs text-slate-600 dark:text-slate-400 mb-4">${escapeHtml(appLabels.settingsLogoDescription)}</p>
                                 <div class="flex items-center gap-4">
                                     <img id="custom-logo-preview" src="" alt="Pré-visualização do Logo" class="w-24 h-24 bg-gray-200 dark:bg-gray-700 rounded-lg object-contain border border-gray-300 dark:border-gray-600">
                                     <div class="flex-grow">
@@ -1616,22 +1617,22 @@ function populateSettingsShortcutsTab() {
                                         <input type="file" id="custom-logo-upload" accept="image/png, image/jpeg, image/gif, image/webp" class="block w-full text-sm text-slate-600 dark:text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100">
                                     </div>
                                 </div>
-                                <button id="remove-custom-logo-btn" class="mt-2 bg-red-600 hover:bg-red-700 text-white font-bold py-1 px-3 rounded-lg text-sm">${appLabels.settingsLogoRemoveButton}</button>
+                                <button id="remove-custom-logo-btn" class="mt-2 bg-red-600 hover:bg-red-700 text-white font-bold py-1 px-3 rounded-lg text-sm">${escapeHtml(appLabels.settingsLogoRemoveButton)}</button>
                             </div>
                              <div class="border-b border-gray-700 pb-6">
                                 <div class="flex items-center gap-3 bg-gray-200 dark:bg-gray-700 p-3 rounded-lg mb-4">
                                     <input type="checkbox" id="enable-sound-effects" class="h-5 w-5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
-                                    <label for="enable-sound-effects" class="text-slate-800 dark:text-slate-200 font-medium">${appLabels.settingsSoundEffectsLabel}</label>
+                                    <label for="enable-sound-effects" class="text-slate-800 dark:text-slate-200 font-medium">${escapeHtml(appLabels.settingsSoundEffectsLabel)}</label>
                                 </div>
                             </div>
                              <div class="border-b border-gray-700 pb-6">
-                                <h3 class="text-xl font-bold text-slate-700 dark:text-slate-300 mb-2">${appLabels.settingsModalAutocloseTitle}</h3>
+                                <h3 class="text-xl font-bold text-slate-700 dark:text-slate-300 mb-2">${escapeHtml(appLabels.settingsModalAutocloseTitle)}</h3>
                                 <div class="flex items-center gap-3 bg-gray-200 dark:bg-gray-700 p-3 rounded-lg mb-4">
                                     <input type="checkbox" id="enable-modal-autoclose" class="h-5 w-5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
-                                    <label for="enable-modal-autoclose" class="text-slate-800 dark:text-slate-200 font-medium">${appLabels.settingsModalAutocloseEnable}</label>
+                                    <label for="enable-modal-autoclose" class="text-slate-800 dark:text-slate-200 font-medium">${escapeHtml(appLabels.settingsModalAutocloseEnable)}</label>
                                 </div>
                                 <div>
-                                    <label for="modal-autoclose-timer" class="block text-sm font-bold text-slate-600 dark:text-slate-400 mb-1">${appLabels.settingsModalAutocloseTimeLabel} (<span id="modal-autoclose-value">5</span>s)</label>
+                                    <label for="modal-autoclose-timer" class="block text-sm font-bold text-slate-600 dark:text-slate-400 mb-1">${escapeHtml(appLabels.settingsModalAutocloseTimeLabel)} (<span id="modal-autoclose-value">5</span>s)</label>
                                     <input type="range" id="modal-autoclose-timer" min="3" max="15" value="5" class="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-lg appearance-none cursor-pointer range-lg">
                                 </div>
                             </div>
@@ -1687,32 +1688,32 @@ function populateSettingsShortcutsTab() {
                                 </div>
                             </div>
                             <div class="border-b border-gray-700 pb-6">
-                                <label class="block text-xl font-bold text-slate-700 dark:text-slate-300 mb-2">${appLabels.settingsBingoTitleLabel}</label>
-                                <p class="text-xs text-slate-600 dark:text-slate-400 mb-4">${appLabels.settingsBingoTitleDescription}</p>
+                                <label class="block text-xl font-bold text-slate-700 dark:text-slate-300 mb-2">${escapeHtml(appLabels.settingsBingoTitleLabel)}</label>
+                                <p class="text-xs text-slate-600 dark:text-slate-400 mb-4">${escapeHtml(appLabels.settingsBingoTitleDescription)}</p>
                                 <select id="bingo-title-select" class="w-full p-3 bg-gray-200 dark:bg-gray-700 text-white rounded-lg focus:ring-sky-500 focus:border-sky-500">
                                     <option value="BINGO">BINGO!</option>
                                     <option value="AJUDE">AJUDE!</option>
                                 </select>
                             </div>
                             <div class="border-b border-gray-700 pb-6">
-                                <label class="block text-xl font-bold text-slate-700 dark:text-slate-300 mb-2">${appLabels.settingsBoardColorLabel}</label>
-                                <p class="text-xs text-slate-600 dark:text-slate-400 mb-4">${appLabels.settingsBoardColorDescription}</p>
+                                <label class="block text-xl font-bold text-slate-700 dark:text-slate-300 mb-2">${escapeHtml(appLabels.settingsBoardColorLabel)}</label>
+                                <p class="text-xs text-slate-600 dark:text-slate-400 mb-4">${escapeHtml(appLabels.settingsBoardColorDescription)}</p>
                                 <div class="flex items-center justify-center gap-4">
                                      <input type="color" id="board-color-picker" class="w-12 h-12 p-1 border-2 border-gray-300 dark:border-gray-600 rounded-full cursor-pointer" value="#FFFFFF">
-                                     <button id="reset-board-color-btn" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg text-sm transition-all">${appLabels.settingsBoardColorResetButton}</button>
+                                     <button id="reset-board-color-btn" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg text-sm transition-all">${escapeHtml(appLabels.settingsBoardColorResetButton)}</button>
                                 </div>
                             </div>
-                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3">${appLabels.settingsDrawnNumberTitle}</h3>
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3">${escapeHtml(appLabels.settingsDrawnNumberTitle)}</h3>
                             <div>
-                                <label class="block text-sm font-bold text-slate-600 dark:text-slate-400 mb-1">${appLabels.settingsDrawnTextColorLabel}</label>
+                                <label class="block text-sm font-bold text-slate-600 dark:text-slate-400 mb-1">${escapeHtml(appLabels.settingsDrawnTextColorLabel)}</label>
                                 <input type="color" id="drawn-text-color-picker" class="w-12 h-12 p-1 border-2 border-gray-300 dark:border-gray-600 rounded-full cursor-pointer" value="#FFFFFF">
                             </div>
                              <div>
-                                <label class="block text-sm font-bold text-slate-600 dark:text-slate-400 mb-1">${appLabels.settingsDrawnStrokeColorLabel}</label>
+                                <label class="block text-sm font-bold text-slate-600 dark:text-slate-400 mb-1">${escapeHtml(appLabels.settingsDrawnStrokeColorLabel)}</label>
                                 <input type="color" id="drawn-stroke-color-picker" class="w-12 h-12 p-1 border-2 border-gray-300 dark:border-gray-600 rounded-full cursor-pointer" value="#000000">
                             </div>
                             <div>
-                                <label for="drawn-stroke-width-slider" class="block text-sm font-bold text-slate-600 dark:text-slate-400 mb-1">${appLabels.settingsDrawnStrokeWidthLabel} (<span id="drawn-stroke-width-value">2</span>px)</label>
+                                <label for="drawn-stroke-width-slider" class="block text-sm font-bold text-slate-600 dark:text-slate-400 mb-1">${escapeHtml(appLabels.settingsDrawnStrokeWidthLabel)} (<span id="drawn-stroke-width-value">2</span>px)</label>
                                 <input type="range" id="drawn-stroke-width-slider" min="0" max="10" value="2" class="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-lg appearance-none cursor-pointer range-lg">
                             </div>
 
@@ -1817,8 +1818,8 @@ function populateSettingsShortcutsTab() {
 
                            <!-- Patrocinador Global / Master -->
                            <div class="border-b border-gray-300 dark:border-gray-700 pb-6">
-                               <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mb-1" data-label-key="settingsGlobalSponsorTitle">${appLabels.settingsGlobalSponsorTitle}</h3>
-                               <p class="text-sm text-slate-600 dark:text-slate-400 mb-4" data-label-key="settingsGlobalSponsorDescription">${appLabels.settingsGlobalSponsorDescription}</p>
+                               <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mb-1" data-label-key="settingsGlobalSponsorTitle">${escapeHtml(appLabels.settingsGlobalSponsorTitle)}</h3>
+                               <p class="text-sm text-slate-600 dark:text-slate-400 mb-4" data-label-key="settingsGlobalSponsorDescription">${escapeHtml(appLabels.settingsGlobalSponsorDescription)}</p>
                                <div class="flex items-center gap-4">
                                    <img id="global-sponsor-preview" src="" alt="Pré-visualização do Patrocinador Global" class="w-24 h-24 bg-gray-100 dark:bg-gray-900 rounded-xl object-contain border border-gray-300 dark:border-gray-600 shadow-sm">
                                    <div class="flex-grow space-y-2">
@@ -1835,7 +1836,7 @@ function populateSettingsShortcutsTab() {
                                        </div>
                                    </div>
                                </div>
-                               <button id="remove-global-sponsor-btn" class="mt-3 bg-red-600 hover:bg-red-700 text-white font-bold py-1.5 px-4 rounded-xl text-sm transition-colors cursor-pointer" data-label-key="removeGlobalSponsorButton">${appLabels.removeGlobalSponsorButton}</button>
+                               <button id="remove-global-sponsor-btn" class="mt-3 bg-red-600 hover:bg-red-700 text-white font-bold py-1.5 px-4 rounded-xl text-sm transition-colors cursor-pointer" data-label-key="removeGlobalSponsorButton">${escapeHtml(appLabels.removeGlobalSponsorButton)}</button>
                            </div>
 
                            <!-- Patrocinador da Cartela Extra / Rodadas Especiais -->
@@ -1920,12 +1921,12 @@ function populateSettingsShortcutsTab() {
                                     <label for="show-menu-in-break-checkbox" class="text-slate-800 dark:text-slate-200 font-medium">Mostrar Cardápio / Lanchonete no Intervalo</label>
                                </div>
                                
-                               <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 pt-2">${appLabels.settingsSponsorsByNumberTitle}</h3>
+                               <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 pt-2">${escapeHtml(appLabels.settingsSponsorsByNumberTitle)}</h3>
                                <div class="flex items-center gap-3 bg-gray-100 dark:bg-gray-700/60 p-3 rounded-xl border border-gray-200 dark:border-gray-600">
                                     <input type="checkbox" id="enable-sponsors-by-number-checkbox" class="h-5 w-5 rounded border-gray-300 text-sky-600 focus:ring-sky-500">
-                                    <label for="enable-sponsors-by-number-checkbox" class="text-slate-800 dark:text-slate-200 font-medium">${appLabels.settingsSponsorsByNumberEnable}</label>
+                                    <label for="enable-sponsors-by-number-checkbox" class="text-slate-800 dark:text-slate-200 font-medium">${escapeHtml(appLabels.settingsSponsorsByNumberEnable)}</label>
                                </div>
-                               <p class="text-sm text-slate-600 dark:text-slate-400">${appLabels.settingsSponsorsByNumberDescription}</p>
+                               <p class="text-sm text-slate-600 dark:text-slate-400">${escapeHtml(appLabels.settingsSponsorsByNumberDescription)}</p>
                                <div id="sponsors-by-number-container" class="space-y-1"></div>
                            </div>
                         </div>
@@ -1955,8 +1956,8 @@ function populateSettingsShortcutsTab() {
                         </div>
 
                         <div id="tab-content-shortcuts" class="hidden space-y-6 text-left">
-                            <h3 class="text-xl font-bold text-slate-700 dark:text-slate-300">${appLabels.shortcutsEditTitle}</h3>
-                            <p class="text-sm text-slate-600 dark:text-slate-400">${appLabels.shortcutsEditDescription}</p>
+                            <h3 class="text-xl font-bold text-slate-700 dark:text-slate-300">${escapeHtml(appLabels.shortcutsEditTitle)}</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">${escapeHtml(appLabels.shortcutsEditDescription)}</p>
                             <div id="shortcuts-form-container" class="space-y-4">
                                 <!-- Os campos de atalho serão inseridos aqui pelo JS -->
                             </div>
@@ -1964,8 +1965,8 @@ function populateSettingsShortcutsTab() {
                     </div>
                     
                     <div class="mt-6 flex justify-between items-center">
-                        <button id="generate-test-data-btn" class="bg-red-700 hover:bg-red-800 text-white font-bold py-2 px-4 rounded-lg text-sm transition-all">${appLabels.settingsTestDataButton}</button>
-                        <button id="close-settings-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-full text-lg">${appLabels.settingsCloseSaveButton}</button>
+                        <button id="generate-test-data-btn" class="bg-red-700 hover:bg-red-800 text-white font-bold py-2 px-4 rounded-lg text-sm transition-all">${escapeHtml(appLabels.settingsTestDataButton)}</button>
+                        <button id="close-settings-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-full text-lg">${escapeHtml(appLabels.settingsCloseSaveButton)}</button>
                     </div>
                 </div>`,
                 sponsorImageEditor: `<div class="modal-content bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
@@ -2117,8 +2118,8 @@ function populateSettingsShortcutsTab() {
                         </div>
                     </div>
                     <div class="flex justify-end gap-4 mt-8">
-                        <button id="cancel-round-edit-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-full">${appLabels.modalCancelButton}</button>
-                        <button id="save-round-edit-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-6 rounded-full">${appLabels.modalSaveButton}</button>
+                        <button id="cancel-round-edit-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-full">${escapeHtml(appLabels.modalCancelButton)}</button>
+                        <button id="save-round-edit-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-6 rounded-full">${escapeHtml(appLabels.modalSaveButton)}</button>
                     </div>
                 </div>`,
                 nextRound: `<div class="modal-content next-round-modal-content bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl max-w-lg w-full text-center overflow-hidden">
@@ -2204,7 +2205,7 @@ function populateSettingsShortcutsTab() {
                                     <div class="absolute inset-0 border-8 border-red-500/50" style="clip-path: polygon(0% 0%, 0% 25%, 25% 25%, 25% 0%, 75% 0%, 75% 25%, 100% 25%, 100% 75%, 75% 75%, 75% 100%, 25% 100%, 25% 75%, 0% 75%);"></div>
                                 </div>
                                 <p id="scanner-message" class="text-slate-600 dark:text-slate-400 mt-4 h-6">Aponte o QR Code ou digite o número acima.</p>
-                                <button id="close-card-scanner-btn" class="mt-4 bg-slate-600 hover:bg-slate-700 text-white font-bold py-3 px-8 rounded-full text-lg">${appLabels.modalCancelButton}</button>
+                                <button id="close-card-scanner-btn" class="mt-4 bg-slate-600 hover:bg-slate-700 text-white font-bold py-3 px-8 rounded-full text-lg">${escapeHtml(appLabels.modalCancelButton)}</button>
                             </div>`,
             };
         }
@@ -2232,7 +2233,7 @@ function generateProof(selectedGameKeys: string[], signerName: string = '') {
     let proofContent = `
         <html>
         <head>
-            <title>Relatório de Resultados - ${appConfig.bingoTitle}</title>
+            <title>Relatório de Resultados - ${escapeHtml(appConfig.bingoTitle)}</title>
             <style>
                 body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 4rem; color: #333; line-height: 1.6; }
                 .header { text-align: center; margin-bottom: 2rem; }
@@ -2258,16 +2259,16 @@ function generateProof(selectedGameKeys: string[], signerName: string = '') {
         </head>
         <body>
             <div class="header">
-                ${appConfig.customLogoBase64 ? `<img src="${appConfig.customLogoBase64}" class="logo" alt="Logo do Evento">` : ''}
-                <h1>${appConfig.bingoTitle}</h1>
-                <p class="subtitle">Relatório Oficial de Resultados<br>Gerado em: ${new Date().toLocaleString('pt-BR')}<br>Sistema: ${appConfig.appName || 'PrêmioShow'}</p>
+                ${appConfig.customLogoBase64 ? `<img src="${safeImageSrc(appConfig.customLogoBase64)}" class="logo" alt="Logo do Evento">` : ''}
+                <h1>${escapeHtml(appConfig.bingoTitle)}</h1>
+                <p class="subtitle">Relatório Oficial de Resultados<br>Gerado em: ${new Date().toLocaleString('pt-BR')}<br>Sistema: ${escapeHtml(appConfig.appName || 'PrêmioShow')}</p>
             </div>
     `;
 
     selectedGameKeys.forEach(key => {
         const game = gamesData[key];
         if (game && game.winners && game.winners.length > 0) {
-            proofContent += `<h2>${game.name || `Rodada ${key}`}</h2>`;
+            proofContent += `<h2>${escapeHtml(game.name || `Rodada ${key}`)}</h2>`;
             proofContent += '<table><thead><tr><th>Ganhador</th><th>Prêmio</th>';
             if (key !== 'Brindes' && key !== 'Leilão') {
                 proofContent += `<th>Números Sorteados (${game.calledNumbers.length})</th>`;
@@ -2280,17 +2281,17 @@ function generateProof(selectedGameKeys: string[], signerName: string = '') {
 
             game.winners.forEach((winner: any) => {
                 proofContent += '<tr>';
-                proofContent += `<td>${winner.name}</td>`;
+                proofContent += `<td>${escapeHtml(winner.name)}</td>`;
                 if (key !== 'Leilão') {
-                    proofContent += `<td>${winner.prize}</td>`;
+                    proofContent += `<td>${escapeHtml(winner.prize)}</td>`;
                 }
 
                 if (key !== 'Brindes' && key !== 'Leilão') {
                     proofContent += `<td class="numbers">${winner.numbers.join(', ')}</td>`;
                 } else if (key === 'Brindes') {
-                     proofContent += `<td>${winner.cartela}</td>`;
+                     proofContent += `<td>${escapeHtml(winner.cartela)}</td>`;
                 } else if (key === 'Leilão') {
-                    proofContent += `<td>${winner.itemName}</td><td>R$ ${winner.bid},00</td>`;
+                    proofContent += `<td>${escapeHtml(winner.itemName)}</td><td>R$ ${escapeHtml(winner.bid)},00</td>`;
                 }
                 proofContent += '</tr>';
             });
@@ -2301,11 +2302,11 @@ function generateProof(selectedGameKeys: string[], signerName: string = '') {
     if (signerName) {
         proofContent += `
             <div class="declaration">
-                Declaramos, para os devidos fins de direito, que o presente relatório reflete fielmente e de forma auditável os resultados obtidos nos sorteios do evento "<b>${appConfig.bingoTitle}</b>", realizados no dia ${new Date().toLocaleDateString('pt-BR')}. Os números e/ou cartelas listados foram conferidos e confirmados como contemplados durante as rodadas correspondentes, em conformidade com as regras estabelecidas pela organização do evento.
+                Declaramos, para os devidos fins de direito, que o presente relatório reflete fielmente e de forma auditável os resultados obtidos nos sorteios do evento "<b>${escapeHtml(appConfig.bingoTitle)}</b>", realizados no dia ${new Date().toLocaleDateString('pt-BR')}. Os números e/ou cartelas listados foram conferidos e confirmados como contemplados durante as rodadas correspondentes, em conformidade com as regras estabelecidas pela organização do evento.
             </div>
             <div class="signature-section">
                 <div class="signature-line"></div>
-                <div class="signature-name">${signerName}</div>
+                <div class="signature-name">${escapeHtml(signerName)}</div>
                 <div class="signature-title">Responsável pela Assinatura e Conferência</div>
             </div>
         `;
@@ -2340,7 +2341,7 @@ function showProofOptionsModal(isFinal = false) {
     const createCheckbox = (id: string, label: string, checked = true) => `
         <div class="flex items-center">
             <input id="proof-option-${id}" type="checkbox" ${checked ? 'checked' : ''} class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
-            <label for="proof-option-${id}" class="ml-3 text-sm text-slate-800 dark:text-slate-200">${label}</label>
+            <label for="proof-option-${id}" class="ml-3 text-sm text-slate-800 dark:text-slate-200">${escapeHtml(label)}</label>
         </div>
     `;
 
@@ -2454,10 +2455,10 @@ function showDrawnPrizesModal() {
                     </div>
                     ${showSponsor ? `
                         <div class="flex items-center gap-2 bg-purple-50 dark:bg-purple-950/40 border border-purple-300 dark:border-purple-800/60 px-3 py-1.5 rounded-xl max-w-xs shadow-sm">
-                            ${configSponsor.image ? `<img src="${configSponsor.image}" class="w-7 h-7 object-contain rounded bg-white/20 p-0.5 border border-purple-300" alt="Patrocinador">` : ''}
+                            ${configSponsor.image ? `<img src="${safeImageSrc(configSponsor.image)}" class="w-7 h-7 object-contain rounded bg-white/20 p-0.5 border border-purple-300" alt="Patrocinador">` : ''}
                             <div class="text-left">
                                 <span class="block text-[9px] font-black uppercase text-purple-600 dark:text-purple-400 leading-none">Patrocinador</span>
-                                <span class="block text-xs font-bold text-slate-800 dark:text-white truncate">${configSponsor.name || 'Patrocinador Oficial'}</span>
+                                <span class="block text-xs font-bold text-slate-800 dark:text-white truncate">${escapeHtml(configSponsor.name || 'Patrocinador Oficial')}</span>
                             </div>
                         </div>
                     ` : ''}
@@ -2636,10 +2637,10 @@ async function showFinalWinnersModal(isEndOfEvent: boolean = true) {
                 const s = sponsorsToDisplay[sponsorIndex % sponsorsToDisplay.length];
                 let content = '';
                 if (s.image) {
-                    content += `<div class="w-full flex-1 min-h-0 flex items-center justify-center mb-2"><img src="${s.image}" alt="${s.name || 'Patrocinador'}" class="max-w-full max-h-full object-contain drop-shadow-xl"></div>`;
+                    content += `<div class="w-full flex-1 min-h-0 flex items-center justify-center mb-2"><img src="${safeImageSrc(s.image)}" alt="${escapeHtml(s.name || 'Patrocinador')}" class="max-w-full max-h-full object-contain drop-shadow-xl"></div>`;
                 }
                 if (s.name) {
-                    content += `<span class="text-2xl md:text-3xl font-bold text-amber-600 dark:text-amber-400 flex-shrink-0">${s.name}</span>`;
+                    content += `<span class="text-2xl md:text-3xl font-bold text-amber-600 dark:text-amber-400 flex-shrink-0">${escapeHtml(s.name)}</span>`;
                 }
                 sponsorsList.innerHTML = `<div class="flex flex-col items-center justify-center w-full h-full min-h-0">${content}</div>`;
                 applyTransition(sponsorsList, 'in');
@@ -2743,9 +2744,9 @@ async function showFinalWinnersModal(isEndOfEvent: boolean = true) {
             const game = Object.values(appStore.state.gamesData).find(g => g.winners && g.winners.some((w:any) => w.id === winner.id));
             
             winnerDisplay.innerHTML = `
-                <p class="text-2xl font-bold text-sky-400 mb-2 [-webkit-text-stroke:1px_#0284c7] drop-shadow-sm">${game ? game.name : 'Prêmio Especial'}</p>
-                <h3 class="text-5xl font-black text-amber-300 [-webkit-text-stroke:2px_#b45309] drop-shadow-md">${winner.name}</h3>
-                <p class="text-3xl font-bold text-gray-900 dark:text-white mt-2">${winner.prize}</p>
+                <p class="text-2xl font-bold text-sky-400 mb-2 [-webkit-text-stroke:1px_#0284c7] drop-shadow-sm">${escapeHtml(game ? game.name : 'Prêmio Especial')}</p>
+                <h3 class="text-5xl font-black text-amber-300 [-webkit-text-stroke:2px_#b45309] drop-shadow-md">${escapeHtml(winner.name)}</h3>
+                <p class="text-3xl font-bold text-gray-900 dark:text-white mt-2">${escapeHtml(winner.prize)}</p>
             `;
             
             winnerDisplay.classList.remove('scale-90', 'opacity-0');
@@ -3130,9 +3131,9 @@ function populateSettingsSponsorsTab() {
 
     const header = `
         <div class="grid grid-cols-[auto_1fr_1fr] gap-2 items-center text-sm font-bold text-slate-600 dark:text-slate-400 mb-2 px-2">
-            <span>${appStore.state.appLabels.settingsSponsorNumberLabel}</span>
-            <span>${appStore.state.appLabels.settingsSponsorNameLabel}</span>
-            <span>${appStore.state.appLabels.settingsSponsorImageLabel}</span>
+            <span>${escapeHtml(appStore.state.appLabels.settingsSponsorNumberLabel)}</span>
+            <span>${escapeHtml(appStore.state.appLabels.settingsSponsorNameLabel)}</span>
+            <span>${escapeHtml(appStore.state.appLabels.settingsSponsorImageLabel)}</span>
         </div>
     `;
     container.innerHTML = header;
@@ -4282,7 +4283,7 @@ function applyAuctionZoom(scale: number) {
 
         function renderAppName() {
             const mainTitle = appStore.state.appConfig.appName || `PrêmioShow`;
-            DOMElements.mainTitle.innerHTML = `<span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-amber-400 to-yellow-500 [-webkit-text-stroke:2px_#78350f] filter drop-shadow-lg">${mainTitle}</span><span id="subtitle-version" class="block mt-2 text-lg sm:text-xl md:text-2xl text-amber-100 font-semibold tracking-normal normal-case [-webkit-text-stroke:1px_#78350f] drop-shadow-md pb-2"></span>`;
+            DOMElements.mainTitle.innerHTML = `<span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-amber-400 to-yellow-500 [-webkit-text-stroke:2px_#78350f] filter drop-shadow-lg">${escapeHtml(mainTitle)}</span><span id="subtitle-version" class="block mt-2 text-lg sm:text-xl md:text-2xl text-amber-100 font-semibold tracking-normal normal-case [-webkit-text-stroke:1px_#78350f] drop-shadow-md pb-2"></span>`;
         }
         
         function renderUpdateInfo() {
@@ -5365,7 +5366,7 @@ Deseja MANTER o seu QR Code/Link atual para o público?
                 const roundColor = gamesData[activeGameNumber!]?.color;
                 const revealColor = roundColor || (appConfig.boardColor !== 'default' && appConfig.boardColor !== '#FFFFFF' ? appConfig.boardColor : '#10b981');
                 
-                ballContainer.innerHTML = `<div class="font-black flex justify-center items-center gap-x-2 sm:gap-x-4 w-64 h-64 sm:w-96 sm:h-96 rounded-full shadow-inner ball-fall-in" style="font-size: clamp(8rem, 40vw, 25rem); line-height: 1; background-color: ${revealColor}; color: ${finalColor}; -webkit-text-stroke: ${finalStroke}; text-shadow: none;"><span>${letter}</span><span>${drawnNumber}</span></div>`;
+                ballContainer.innerHTML = `<div class="font-black flex justify-center items-center gap-x-2 sm:gap-x-4 w-64 h-64 sm:w-96 sm:h-96 rounded-full shadow-inner ball-fall-in" style="font-size: clamp(8rem, 40vw, 25rem); line-height: 1; background-color: ${escapeHtml(revealColor)}; color: ${escapeHtml(finalColor)}; -webkit-text-stroke: ${escapeHtml(finalStroke)}; text-shadow: none;"><span>${letter}</span><span>${drawnNumber}</span></div>`;
                 
                 cageEl.style.animationPlayState = 'paused';
                 cageEl.style.opacity = '0.3';
@@ -5669,7 +5670,7 @@ Deseja MANTER o seu QR Code/Link atual para o público?
                 const isWon = game.winners && game.winners.some((w: any) => w.bingoType === bingoType);
                 const p = document.createElement('p');
                 p.className = `text-2xl sm:text-3xl lg:text-4xl leading-tight flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-4 mb-2 ${isWon ? 'opacity-50 grayscale' : ''}`;
-                p.innerHTML = `<span class="font-bold text-slate-500 dark:text-slate-400 text-sm sm:text-base uppercase tracking-widest ${isWon ? 'line-through' : ''}">${label}:</span> <span class="text-amber-500 dark:text-amber-400 font-black text-stroke-black drop-shadow-md break-words text-center ${isWon ? 'line-through' : ''}">${value}</span>${isWon ? '<span class="ml-2 text-green-500 text-2xl drop-shadow-sm">✓</span>' : ''}`;
+                p.innerHTML = `<span class="font-bold text-slate-500 dark:text-slate-400 text-sm sm:text-base uppercase tracking-widest ${isWon ? 'line-through' : ''}">${escapeHtml(label)}:</span> <span class="text-amber-500 dark:text-amber-400 font-black text-stroke-black drop-shadow-md break-words text-center ${isWon ? 'line-through' : ''}">${escapeHtml(value)}</span>${isWon ? '<span class="ml-2 text-green-500 text-2xl drop-shadow-sm">✓</span>' : ''}`;
                 return p;
             };
 
@@ -6109,7 +6110,7 @@ Deseja MANTER o seu QR Code/Link atual para o público?
                     const prizeVal = game.prizes[pKey as keyof typeof game.prizes];
                     if (prizeVal) {
                         const label = appLabels[pKey + 'Label' as keyof typeof appLabels] || pKey;
-                        prizesHtml += `<div class="flex justify-between items-center text-sm py-1 border-b border-slate-700/50 last:border-0"><span class="text-slate-400">${label}:</span><span class="text-white font-bold text-right ml-2">${prizeVal}</span></div>`;
+                        prizesHtml += `<div class="flex justify-between items-center text-sm py-1 border-b border-slate-700/50 last:border-0"><span class="text-slate-400">${escapeHtml(label)}:</span><span class="text-white font-bold text-right ml-2">${escapeHtml(prizeVal)}</span></div>`;
                     }
                 });
                 if (!prizesHtml) prizesHtml = '<span class="text-slate-500 text-sm text-center w-full block">Nenhuma premiação definida</span>';
@@ -6571,8 +6572,8 @@ Deseja MANTER o seu QR Code/Link atual para o público?
 
             const prizeLabelKey = (winnerData.bingoType + 'Label') as keyof typeof appLabels;
             const prizeText = winnerData.bingoType === 'Sorteio' ? winnerData.prize : `${appLabels[prizeLabelKey] || winnerData.bingoType} (${winnerData.prize})`;
-            winnerCard.innerHTML = `<h4 class="text-lg font-bold text-gray-900 dark:text-white">${winnerData.name}</h4>
-                                     <p class="text-sm font-semibold text-amber-500 dark:text-amber-300">${prizeText}</p>
+            winnerCard.innerHTML = `<h4 class="text-lg font-bold text-gray-900 dark:text-white">${escapeHtml(winnerData.name)}</h4>
+                                     <p class="text-sm font-semibold text-amber-500 dark:text-amber-300">${escapeHtml(prizeText)}</p>
                                      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${winnerData.gameNumber === 'Brinde' || winnerData.gameNumber === 'Leilão' ? '' : gamesData[winnerData.gameNumber]?.name || `Rodada ${winnerData.gameNumber}`}</p>`;
             
             winnerCard.addEventListener('click', () => showWinnerEditModal(winnerData.id));
@@ -6610,7 +6611,7 @@ Deseja MANTER o seu QR Code/Link atual para o público?
             if (!searchInput || !listWrapper) {
                 DOMElements.winnersContainer.innerHTML = `
                     <div class="sticky top-0 z-10 bg-slate-100 dark:bg-gray-800 pt-1 pb-2 space-y-1 border-b border-slate-200 dark:border-gray-700 mb-2">
-                        <input id="winners-search-input" type="text" placeholder="🔍 Pesquisar em ${allWinners.length} vencedores..." value="${session.winnerSearchFilter}" class="w-full text-xs font-medium p-2 rounded-lg border border-slate-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <input id="winners-search-input" type="text" placeholder="🔍 Pesquisar em ${allWinners.length} vencedores..." value="${escapeHtml(session.winnerSearchFilter)}" class="w-full text-xs font-medium p-2 rounded-lg border border-slate-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500">
                         <div id="winners-count-badge" class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold px-1 flex justify-between items-center">
                             <span>Total: ${allWinners.length} vencedores</span>
                             <span>${filtered.length < allWinners.length ? `(${filtered.length} filtrados)` : ''}</span>
@@ -6847,7 +6848,7 @@ Deseja MANTER o seu QR Code/Link atual para o público?
                 if (hasMenu) {
                     applyTransition(leftContentEl, 'out');
                     setTimeout(() => {
-                        leftContentEl.innerHTML = menuItems[leftIndex % menuItems.length] || '';
+                        leftContentEl.textContent = menuItems[leftIndex % menuItems.length] || '';
                         applyTransition(leftContentEl, 'in');
                         leftIndex++;
                     }, 500);
@@ -6862,17 +6863,17 @@ Deseja MANTER o seu QR Code/Link atual para o público?
                         if (useSponsors) {
                             rightTitleEl.textContent = item.name || "Apoio";
                             if (item.image) {
-                                innerHTML += `<div class="w-full flex-1 min-h-0 flex items-center justify-center p-2 md:p-6"><img src="${item.image}" class="max-w-full max-h-full object-contain drop-shadow-2xl ${isFullscreen ? 'transform scale-125' : ''} transition-transform duration-700"></div>`;
+                                innerHTML += `<div class="w-full flex-1 min-h-0 flex items-center justify-center p-2 md:p-6"><img src="${safeImageSrc(item.image)}" class="max-w-full max-h-full object-contain drop-shadow-2xl ${isFullscreen ? 'transform scale-125' : ''} transition-transform duration-700"></div>`;
                             } else {
-                                innerHTML += `<p class="text-6xl md:text-8xl text-center font-black text-amber-600 dark:text-amber-400 flex-shrink-0">${item.name || 'Patrocinador'}</p>`;
+                                innerHTML += `<p class="text-6xl md:text-8xl text-center font-black text-amber-600 dark:text-amber-400 flex-shrink-0">${escapeHtml(item.name || 'Patrocinador')}</p>`;
                             }
                         } else {
                             rightTitleEl.textContent = "Vencedores";
                             if (item.name) {
-                                innerHTML += `<p class="text-5xl md:text-7xl text-center font-bold text-slate-800 dark:text-slate-100 mb-6">${item.name}</p>`;
+                                innerHTML += `<p class="text-5xl md:text-7xl text-center font-bold text-slate-800 dark:text-slate-100 mb-6">${escapeHtml(item.name)}</p>`;
                             }
                             if (item.prize) {
-                                innerHTML += `<p class="text-6xl md:text-8xl text-center font-black text-amber-600 dark:text-amber-400">${item.prize}</p>`;
+                                innerHTML += `<p class="text-6xl md:text-8xl text-center font-black text-amber-600 dark:text-amber-400">${escapeHtml(item.prize)}</p>`;
                             }
                         }
                         
@@ -7294,10 +7295,10 @@ Deseja MANTER o seu QR Code/Link atual para o público?
                     const sponsorCard = document.createElement('div');
                     sponsorCard.className = 'prize-draw-sponsor-card mt-4 w-full max-w-md bg-slate-900/95 dark:bg-gray-900/95 border-2 border-amber-400 p-3.5 rounded-2xl flex items-center justify-center gap-3 shadow-2xl text-center backdrop-blur-sm animate-fade-in mx-auto';
                     sponsorCard.innerHTML = `
-                        ${sponsorToDisplay.image ? `<img src="${sponsorToDisplay.image}" class="h-14 sm:h-16 max-w-[120px] object-contain rounded-xl bg-white/10 p-1 border border-amber-400/50 shadow shrink-0" alt="${sponsorToDisplay.name || 'Patrocinador'}">` : ''}
+                        ${sponsorToDisplay.image ? `<img src="${safeImageSrc(sponsorToDisplay.image)}" class="h-14 sm:h-16 max-w-[120px] object-contain rounded-xl bg-white/10 p-1 border border-amber-400/50 shadow shrink-0" alt="${escapeHtml(sponsorToDisplay.name || 'Patrocinador')}">` : ''}
                         <div class="text-left flex flex-col justify-center">
                             <span class="text-[10px] sm:text-xs font-black uppercase tracking-wider text-amber-400">🎁 Patrocinador / Gratificação dos Vendedores</span>
-                            <span class="text-base sm:text-xl font-black text-white leading-tight">${sponsorToDisplay.name || 'Patrocinador Oficial'}</span>
+                            <span class="text-base sm:text-xl font-black text-white leading-tight">${escapeHtml(sponsorToDisplay.name || 'Patrocinador Oficial')}</span>
                         </div>
                     `;
                     displayContainer.appendChild(sponsorCard);
@@ -7355,8 +7356,8 @@ function showRoundEditModal(gameNumber: string) {
 
         const wrapper = document.createElement('div');
         wrapper.innerHTML = `
-            <label for="round-edit-${prizeKey}" class="block text-sm font-medium text-slate-400 mb-1">${labelText}</label>
-            <input type="text" id="round-edit-${prizeKey}" data-prize-key="${prizeKey}" value="${prizeValue}" class="w-full p-2 bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-white rounded-lg text-sm focus:ring-sky-500 focus:border-sky-500">
+            <label for="round-edit-${prizeKey}" class="block text-sm font-medium text-slate-400 mb-1">${escapeHtml(labelText)}</label>
+            <input type="text" id="round-edit-${prizeKey}" data-prize-key="${prizeKey}" value="${escapeHtml(prizeValue)}" class="w-full p-2 bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-white rounded-lg text-sm focus:ring-sky-500 focus:border-sky-500">
         `;
         prizesContainer.appendChild(wrapper);
     });
@@ -7539,16 +7540,16 @@ function showRoundEditModal(gameNumber: string) {
             if (activeGameNumber && gamesData[activeGameNumber]) {
                 const game = gamesData[activeGameNumber];
                 const parts = [];
-                if (game.prizes.prize1) parts.push(`<b>${appLabels.prize1Label}:</b> ${game.prizes.prize1}`);
-                if (game.prizes.prize2) parts.push(`<b>${appLabels.prize2Label}:</b> ${game.prizes.prize2}`);
-                if (game.prizes.prize3) parts.push(`<b>${appLabels.prize3Label}:</b> ${game.prizes.prize3}`);
+                if (game.prizes.prize1) parts.push(`<b>${escapeHtml(appLabels.prize1Label)}:</b> ${escapeHtml(game.prizes.prize1)}`);
+                if (game.prizes.prize2) parts.push(`<b>${escapeHtml(appLabels.prize2Label)}:</b> ${escapeHtml(game.prizes.prize2)}`);
+                if (game.prizes.prize3) parts.push(`<b>${escapeHtml(appLabels.prize3Label)}:</b> ${escapeHtml(game.prizes.prize3)}`);
                 if (parts.length > 0) {
                     prizesText = `<div class="text-center font-bold text-sm bg-gray-100 border-2 border-black w-full p-2 mb-2 break-words">Prêmios: ${parts.join(' &nbsp;|&nbsp; ')}</div>`;
                     
                     const sideParts = [];
-                    if (game.prizes.prize1) sideParts.push(`<div class="mb-0.5"><span class="font-bold border-b border-black/20 block">${appLabels.prize1Label}</span>${game.prizes.prize1}</div>`);
-                    if (game.prizes.prize2) sideParts.push(`<div class="mb-0.5"><span class="font-bold border-b border-black/20 block">${appLabels.prize2Label}</span>${game.prizes.prize2}</div>`);
-                    if (game.prizes.prize3) sideParts.push(`<div><span class="font-bold border-b border-black/20 block">${appLabels.prize3Label}</span>${game.prizes.prize3}</div>`);
+                    if (game.prizes.prize1) sideParts.push(`<div class="mb-0.5"><span class="font-bold border-b border-black/20 block">${escapeHtml(appLabels.prize1Label)}</span>${escapeHtml(game.prizes.prize1)}</div>`);
+                    if (game.prizes.prize2) sideParts.push(`<div class="mb-0.5"><span class="font-bold border-b border-black/20 block">${escapeHtml(appLabels.prize2Label)}</span>${escapeHtml(game.prizes.prize2)}</div>`);
+                    if (game.prizes.prize3) sideParts.push(`<div><span class="font-bold border-b border-black/20 block">${escapeHtml(appLabels.prize3Label)}</span>${escapeHtml(game.prizes.prize3)}</div>`);
                     sidePrizesText = `<div class="text-[5px] sm:text-[6px] leading-[1.1] text-center w-full mt-1 px-1 break-words">${sideParts.join('')}</div>`;
                 }
             }
@@ -7615,7 +7616,7 @@ function showRoundEditModal(gameNumber: string) {
             let fullHtmlContent = `
                 <html>
                     <head>
-                        <title>${title}</title>
+                        <title>${escapeHtml(title)}</title>
                         <script src="https://cdn.tailwindcss.com"></script>
                         <style>
                             @media print {
@@ -7675,18 +7676,18 @@ function showRoundEditModal(gameNumber: string) {
                     // Specific prizes below QR Code
                     let gridSideParts = [];
                     if (gameInfo) {
-                       if (gameInfo.prizes.prize1) gridSideParts.push(`<div class="mb-0.5"><span class="font-bold border-b border-black/20 block text-[5px]">1º</span>${gameInfo.prizes.prize1}</div>`);
-                       if (gameInfo.prizes.prize2) gridSideParts.push(`<div class="mb-0.5"><span class="font-bold border-b border-black/20 block text-[5px]">2º</span>${gameInfo.prizes.prize2}</div>`);
-                       if (gameInfo.prizes.prize3) gridSideParts.push(`<div class=""><span class="font-bold border-b border-black/20 block text-[5px]">3º</span>${gameInfo.prizes.prize3}</div>`);
+                       if (gameInfo.prizes.prize1) gridSideParts.push(`<div class="mb-0.5"><span class="font-bold border-b border-black/20 block text-[5px]">1º</span>${escapeHtml(gameInfo.prizes.prize1)}</div>`);
+                       if (gameInfo.prizes.prize2) gridSideParts.push(`<div class="mb-0.5"><span class="font-bold border-b border-black/20 block text-[5px]">2º</span>${escapeHtml(gameInfo.prizes.prize2)}</div>`);
+                       if (gameInfo.prizes.prize3) gridSideParts.push(`<div class=""><span class="font-bold border-b border-black/20 block text-[5px]">3º</span>${escapeHtml(gameInfo.prizes.prize3)}</div>`);
                     }
                     const gridSideText = gridSideParts.length > 0 ? `<div class="text-[5px] sm:text-[6px] leading-[1.1] text-left w-full mt-1 px-0.5 break-words">${gridSideParts.join('')}</div>` : '';
 
                     return `
                         <div class="border-[2px] border-black flex flex-col bg-white overflow-hidden text-center h-full max-h-full break-inside-avoid" style="page-break-inside: avoid;">
                             <!-- Grade Header -->
-                            <div class="border-b-[2px] border-black py-0.5" style="background-color: ${cardThemeColor}; color: ${cardHeaderTextColor};">
-                                <div class="font-bold text-[8px] uppercase leading-none mb-0.5 tracking-wider">${prizeLabel}</div>
-                                <div class="font-black text-[10px] uppercase leading-none truncate px-1">${prizeDesc}</div>
+                            <div class="border-b-[2px] border-black py-0.5" style="background-color: ${escapeHtml(cardThemeColor)}; color: ${escapeHtml(cardHeaderTextColor)};">
+                                <div class="font-bold text-[8px] uppercase leading-none mb-0.5 tracking-wider">${escapeHtml(prizeLabel)}</div>
+                                <div class="font-black text-[10px] uppercase leading-none truncate px-1">${escapeHtml(prizeDesc)}</div>
                             </div>
                             
                             <!-- Split Layout -->
@@ -7752,12 +7753,12 @@ function showRoundEditModal(gameNumber: string) {
                     <div class="bg-white border-[4px] border-black flex flex-col w-full h-[287mm] max-w-[210mm] mx-auto p-1 box-border print:p-0" style="page-break-after: always; overflow: hidden;">
                         <!-- MASTER HEADER -->
                         <div class="border-[2px] border-black mb-1 flex flex-col flex-shrink-0">
-                            <h1 class="text-center font-black text-3xl uppercase py-1.5 m-0 leading-none tracking-widest" style="background-color: ${cardColor}; color: ${headerTextColor};">
-                                ${title}
+                            <h1 class="text-center font-black text-3xl uppercase py-1.5 m-0 leading-none tracking-widest" style="background-color: ${escapeHtml(cardColor)}; color: ${escapeHtml(headerTextColor)};">
+                                ${escapeHtml(title)}
                             </h1>
                             <div class="flex border-t-[2px] border-black text-[9px] font-bold uppercase divide-x-[2px] divide-black">
-                                <div class="flex-1 px-1 py-1 flex items-center">ONDE:&nbsp;<span class="font-normal border-b border-black flex-grow ml-1 min-w-[20px] truncate">${locationVal}</span></div>
-                                <div class="w-32 px-1 py-1 flex items-center">DATA:&nbsp;<span class="font-normal border-b border-black flex-grow ml-1 min-w-[20px] truncate">${dateVal}</span></div>
+                                <div class="flex-1 px-1 py-1 flex items-center">ONDE:&nbsp;<span class="font-normal border-b border-black flex-grow ml-1 min-w-[20px] truncate">${escapeHtml(locationVal)}</span></div>
+                                <div class="w-32 px-1 py-1 flex items-center">DATA:&nbsp;<span class="font-normal border-b border-black flex-grow ml-1 min-w-[20px] truncate">${escapeHtml(dateVal)}</span></div>
                                 <div class="w-[85px] bg-gray-200 flex flex-col items-center justify-center leading-none p-[2px]">
                                     <span class="text-[7px]">CARTELA Nº</span>
                                     <span class="text-sm font-black">${String(folhaNumber).padStart(5, '0')}</span>
@@ -7770,13 +7771,13 @@ function showRoundEditModal(gameNumber: string) {
                              ${resolvedBatchHTML.join('')}
                         </div>
                         
-                        ${extraInstructions ? `<div class="border-[2px] border-black border-b-0 text-center font-bold text-[8px] bg-yellow-100 py-0.5">${extraInstructions}</div>` : ''}
+                        ${extraInstructions ? `<div class="border-[2px] border-black border-b-0 text-center font-bold text-[8px] bg-yellow-100 py-0.5">${escapeHtml(extraInstructions)}</div>` : ''}
 
                         <!-- MASTER BOTTOM STUB -->
                         <div class="border-[2px] border-black mt-auto flex flex-col uppercase text-[9px] font-bold leading-none flex-shrink-0 bg-white">
                             <div class="flex border-b-[2px] border-black divide-x-[2px] divide-black bg-gray-100">
-                                 <div class="flex-1 px-2 py-1 flex items-center justify-center"><span class="font-black text-sm tracking-widest truncate max-w-[250px]">${title}</span></div>
-                                 <div class="w-28 px-2 py-1 flex items-center">VALOR:&nbsp;<span class="font-black text-xs ml-auto min-w-[20px]">${priceVal}</span></div>
+                                 <div class="flex-1 px-2 py-1 flex items-center justify-center"><span class="font-black text-sm tracking-widest truncate max-w-[250px]">${escapeHtml(title)}</span></div>
+                                 <div class="w-28 px-2 py-1 flex items-center">VALOR:&nbsp;<span class="font-black text-xs ml-auto min-w-[20px]">${escapeHtml(priceVal)}</span></div>
                                  <div class="w-[85px] bg-gray-300 flex flex-col items-center justify-center py-0.5">
                                       <span class="text-[6px]">CARTELA Nº</span>
                                       <span class="text-sm font-black leading-none">${String(folhaNumber).padStart(5, '0')}</span>
@@ -8018,10 +8019,10 @@ function showRoundEditModal(gameNumber: string) {
                             const sponsorCard = document.createElement('div');
                             sponsorCard.className = 'prize-draw-sponsor-card mt-4 w-full max-w-md bg-slate-900/95 dark:bg-gray-900/95 border-2 border-amber-400 p-3.5 rounded-2xl flex items-center justify-center gap-3 shadow-2xl text-center backdrop-blur-sm animate-fade-in mx-auto';
                             sponsorCard.innerHTML = `
-                                ${sponsorImage ? `<img src="${sponsorImage}" class="h-14 sm:h-16 max-w-[120px] object-contain rounded-xl bg-white/10 p-1 border border-amber-400/50 shadow shrink-0" alt="${sponsorName}">` : ''}
+                                ${sponsorImage ? `<img src="${safeImageSrc(sponsorImage)}" class="h-14 sm:h-16 max-w-[120px] object-contain rounded-xl bg-white/10 p-1 border border-amber-400/50 shadow shrink-0" alt="${escapeHtml(sponsorName)}">` : ''}
                                 <div class="text-left flex flex-col justify-center">
                                     <span class="text-[10px] sm:text-xs font-black uppercase tracking-wider text-amber-400">🎁 Patrocinador / Gratificação dos Vendedores</span>
-                                    <span class="text-base sm:text-xl font-black text-white leading-tight">${sponsorName || 'Patrocinador Oficial'}</span>
+                                    <span class="text-base sm:text-xl font-black text-white leading-tight">${escapeHtml(sponsorName || 'Patrocinador Oficial')}</span>
                                 </div>
                             `;
                             displayContainer.appendChild(sponsorCard);
@@ -9453,7 +9454,7 @@ function showRoundEditModal(gameNumber: string) {
                                        (window as any).currentGameUnsub = onSnapshot(doc(session.db, `events/${cardEventId}/games`, activeGame), (gameSnap) => {
                                        if (gameSnap.exists()) {
                                             const gameData = gameSnap.data();
-                                            statusBanner.innerHTML = `🟢 Sorteio Online: <strong>${gameData.name || activeGame}</strong>`;
+                                            statusBanner.innerHTML = `🟢 Sorteio Online: <strong>${escapeHtml(gameData.name || activeGame)}</strong>`;
                                             const calledNumbers: number[] = gameData.calledNumbers || [];
                                             
                                             // Process auto-marking
@@ -9604,7 +9605,7 @@ function showRoundEditModal(gameNumber: string) {
                 statusEl.classList.remove('hidden');
                 if (session.eventId) {
                     statusEl.classList.add('bg-green-100', 'text-green-800', 'border', 'border-green-300', 'dark:bg-green-900', 'dark:text-green-200');
-                    statusEl.innerHTML = `✅ Sincronizado. Jogadores online.<br/><strong>ID:</strong> ${session.eventId}`;
+                    statusEl.innerHTML = `✅ Sincronizado. Jogadores online.<br/><strong>ID:</strong> ${escapeHtml(session.eventId)}`;
                     if (forceSyncBtn && Object.keys(appStore.state.cardsData).length > 0) {
                         forceSyncBtn.classList.remove('hidden');
                     }
