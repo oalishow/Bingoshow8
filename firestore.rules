@@ -28,7 +28,7 @@ service cloud.firestore {
 
     // Minuto atual (para limitar os pedidos de BINGO a um por minuto).
     function claimMinute() {
-      return math.floor(request.time.toMillis() / 60000);
+      return int(request.time.toMillis() / 60000);
     }
 
     // O ID do pedido precisa ser "<uuid>_<minuto>", aceitando um minuto de

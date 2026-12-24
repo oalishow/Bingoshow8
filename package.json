@@ -9,7 +9,8 @@
     "preview": "vite preview --port 3000 --host 0.0.0.0",
     "lint": "tsc --noEmit",
     "test:smoke": "vite build && node tests/smoke/run.mjs",
-    "test:ensaio": "vite build && node tests/smoke/rehearsal.mjs"
+    "test:ensaio": "vite build && node tests/smoke/rehearsal.mjs",
+    "test:rules": "firebase emulators:exec --only firestore --project premioshow-test \"node --test tests/rules/rules.test.mjs\""
   },
   "dependencies": {
     "firebase": "^12.19.0",
@@ -17,8 +18,10 @@
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
     "@types/node": "^22.14.0",
     "@types/qrcode": "^1.5.6",
+    "firebase-tools": "^16.0.1",
     "puppeteer": "^25.8.0",
     "sharp": "^0.34.5",
     "typescript": "~5.8.2",
