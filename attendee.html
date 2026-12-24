@@ -20,39 +20,6 @@
             --color-text: #38bdf8;
         }
     </style>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            colors: {
-              brand: {
-                bg: 'var(--color-bg)',
-                card: 'var(--color-card)',
-                border: 'var(--color-border)',
-                text: 'var(--color-text)'
-              }
-            },
-            animation: {
-              'bounce-in': 'bounceIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both',
-              'fade-in': 'fadeIn 0.5s ease-out both',
-            },
-            keyframes: {
-              bounceIn: {
-                '0%': { transform: 'scale(0)', opacity: '0' },
-                '50%': { transform: 'scale(1.1)' },
-                '100%': { transform: 'scale(1)', opacity: '1' },
-              },
-              fadeIn: {
-                '0%': { opacity: '0', transform: 'translateY(10px)' },
-                '100%': { opacity: '1', transform: 'translateY(0)' },
-              }
-            }
-          }
-        }
-      }
-    </script>
 </head>
 <body class="bg-brand-bg text-slate-800 dark:text-white font-sans min-h-screen flex flex-col p-2 sm:p-4">
     <div class="w-full flex-1 flex flex-col max-w-lg mx-auto gap-3 sm:gap-4">
@@ -286,7 +253,7 @@
             <h2 id="attendee-error-title" class="text-2xl font-black text-slate-800 dark:text-white mb-2">Painel do Público</h2>
             <p id="attendee-error-message" class="text-slate-600 dark:text-slate-300 font-medium mb-6 text-sm leading-relaxed">Conectando ao evento...</p>
             <div id="attendee-error-actions" class="w-full flex flex-col gap-2">
-                <button id="attendee-retry-btn" onclick="window.location.reload()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-4 rounded-xl text-sm transition-all shadow-md cursor-pointer flex items-center justify-center gap-2">
+                <button id="attendee-retry-btn" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-4 rounded-xl text-sm transition-all shadow-md cursor-pointer flex items-center justify-center gap-2">
                     <span>🔄</span> <span>Tentar Novamente</span>
                 </button>
                 <a href="./" class="w-full bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-white font-bold py-2.5 px-4 rounded-xl text-xs transition-all text-center">
@@ -449,7 +416,6 @@
     </div>
 
     <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
     <script type="module" src="/attendee.tsx"></script>
 </body>
 </html>

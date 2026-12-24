@@ -1,0 +1,21 @@
+# Cabeçalhos de segurança do PrêmioShow no Netlify.
+# O comando de build e a pasta publicada continuam definidos no painel do Netlify.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(self), microphone=(), geolocation=(), payment=(), usb=()"
+    # Política de conteúdo em modo de observação: o navegador só avisa no
+    # console o que ela bloquearia. Depois de conferir que o login com Google
+    # e Facebook e a sincronização funcionam sem avisos, trocar o nome para
+    # Content-Security-Policy para passar a bloquear.
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' https://apis.google.com https://www.gstatic.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://api.qrserver.com; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://www.facebook.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+
+# Arquivos com hash no nome nunca mudam: o navegador pode guardar por um ano.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

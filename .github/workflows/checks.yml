@@ -21,3 +21,23 @@ jobs:
         run: npm run test:smoke
       - name: Teste do Modo Ensaio
         run: node tests/smoke/rehearsal.mjs
+      - name: Teste contra injeção de HTML
+        run: node tests/smoke/xss.mjs
+
+  regras-firestore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - run: npm ci
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 1
+      - name: Regras do Firestore no emulador
+        run: npm run test:rules

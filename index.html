@@ -10,13 +10,6 @@
     <link rel="icon" type="image/png" sizes="512x512" href="/pwa-512x512.png">
     <link rel="apple-touch-icon" href="/pwa-192x192.png">
     <meta name="theme-color" content="#1B1A4A">
-    <!-- Carrega o Tailwind CSS para estilização -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: 'class',
-      }
-    </script>
     <!-- Carrega a fonte Inter do Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -518,12 +511,12 @@
                     <div id="active-round-panel" class="bg-white dark:bg-gray-800 rounded-2xl mb-6 p-4 sm:p-6 text-center transition-all shadow-md border border-slate-200 dark:border-gray-700 hidden cursor-pointer hover:shadow-lg hover:border-sky-300 dark:hover:border-sky-700 group" title="Clique para editar prêmios e descrição">
                         <div class="flex flex-col md:flex-row justify-between items-center gap-4">
                             <div id="active-round-info" class="text-center md:text-left flex-shrink-0 flex items-center gap-2">
-                                <button id="panel-prev-round-btn" class="bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-slate-800 dark:text-white rounded-full w-8 h-8 flex items-center justify-center transition" title="Rodada Anterior" onclick="event.stopPropagation()">◀</button>
+                                <button id="panel-prev-round-btn" class="bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-slate-800 dark:text-white rounded-full w-8 h-8 flex items-center justify-center transition" title="Rodada Anterior">◀</button>
                                 <div>
                                     <p id="active-round-name" class="text-2xl sm:text-3xl font-black text-sky-500 dark:text-sky-400"></p>
                                     <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 font-medium"><span id="active-round-date"></span> - <span id="active-round-time"></span></p>
                                 </div>
-                                <button id="panel-next-round-btn" class="bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-slate-800 dark:text-white rounded-full w-8 h-8 flex items-center justify-center transition" title="Próxima Rodada" onclick="event.stopPropagation()">▶</button>
+                                <button id="panel-next-round-btn" class="bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-slate-800 dark:text-white rounded-full w-8 h-8 flex items-center justify-center transition" title="Próxima Rodada">▶</button>
                             </div>
                             <div id="active-round-prizes" class="text-center md:border-l border-slate-100 dark:border-gray-700 px-4 w-full md:w-auto flex-grow prize-highlight overflow-hidden">
                                 <!-- Prêmios serão inseridos aqui -->
@@ -1016,8 +1009,6 @@
         </div>
     </div>
 </div>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
     <script type="module" src="/index.tsx"></script>
 </body>
 </html>

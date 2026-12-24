@@ -14,6 +14,8 @@ import QRCode from 'qrcode';
 import { registerSW } from 'virtual:pwa-register';
 import firebaseConfig from './firebase-applet-config.json';
 import './index.css';
+import './src/styles/attendee.css';
+import confetti from 'canvas-confetti';
 import { escapeHtml, safeImageSrc } from './src/core/html';
 import { claimDocId, getDeviceId } from './src/core/claims';
 
@@ -727,7 +729,7 @@ async function initializeAttendeeApp() {
                         lastRoundTs = state.latestRoundTimestamp || 0;
 
                         if (state.latestBingoTimestamp && state.latestBingoTimestamp !== lastBingoTs) {
-                            if ((window as any).confetti) {
+                            if (typeof confetti === 'function') {
                                 const duration = 4 * 1000;
                                 const animationEnd = Date.now() + duration;
                                 const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 60 };
@@ -735,7 +737,7 @@ async function initializeAttendeeApp() {
                                     const timeLeft = animationEnd - Date.now();
                                     if (timeLeft <= 0) return clearInterval(interval);
                                     const particleCount = 50 * (timeLeft / duration);
-                                    (window as any).confetti(Object.assign({}, defaults, { particleCount, origin: { x: Math.random(), y: Math.random() - 0.2 } }));
+                                    confetti(Object.assign({}, defaults, { particleCount, origin: { x: Math.random(), y: Math.random() - 0.2 } }));
                                 }, 250);
                             }
                                
@@ -1608,6 +1610,7 @@ function showAttendeeConfirm(message: string, onConfirm: () => void) {
 }
 
 let attendeeUserData: any = null;
+document.getElementById('attendee-retry-btn')?.addEventListener('click', () => window.location.reload());
     const logoutBtn = document.getElementById('attendee-logout-btn');
     
     onAuthStateChanged(auth, (user: any) => {

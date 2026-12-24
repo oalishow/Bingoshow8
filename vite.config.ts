@@ -76,34 +76,6 @@ export default defineConfig(({ mode: _mode }) => {
                     statuses: [0, 200]
                   }
                 }
-              },
-              {
-                urlPattern: /^https:\/\/cdn\.tailwindcss\.com\/.*/i,
-                handler: 'StaleWhileRevalidate',
-                options: {
-                  cacheName: 'tailwindcss-cache',
-                  expiration: {
-                    maxEntries: 5,
-                    maxAgeSeconds: 60 * 60 * 24 * 30
-                  },
-                  cacheableResponse: {
-                    statuses: [0, 200]
-                  }
-                }
-              },
-              {
-                urlPattern: /^https:\/\/cdn\.jsdelivr\.net\/.*/i,
-                handler: 'StaleWhileRevalidate',
-                options: {
-                  cacheName: 'jsdelivr-cache',
-                  expiration: {
-                    maxEntries: 10,
-                    maxAgeSeconds: 60 * 60 * 24 * 30
-                  },
-                  cacheableResponse: {
-                    statuses: [0, 200]
-                  }
-                }
               }
             ]
           },

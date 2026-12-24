@@ -12,9 +12,8 @@
 //   CHROME_PATH  caminho de um Chrome/Chromium já instalado
 //   SMOKE_SHOTS  pasta onde salvar screenshots de cada passo
 //
-// O teste bloqueia toda rede externa (Tailwind, Firebase, fontes) para ser
-// determinístico e rodar offline. Por isso o layout fica sem estilo e os
-// cliques são feitos direto no DOM.
+// O teste bloqueia toda rede externa (Firebase, fontes) para ser
+// determinístico e rodar offline. Os cliques são feitos direto no DOM.
 
 import { preview } from 'vite';
 import puppeteer from 'puppeteer';
@@ -32,7 +31,6 @@ const shotsDir = process.env.SMOKE_SHOTS;
 
 // Erros esperados porque a rede externa está bloqueada de propósito.
 const EXPECTED_ERRORS = [
-    /tailwind is not defined/,
     /Failed to load resource/,
     /ERR_FAILED/,
     /Could not reach Cloud Firestore backend/,

@@ -1,8 +1,8 @@
 
 
-        // FIX: Added declaration for the 'confetti' library function to resolve "Cannot find name 'confetti'" errors.
-        declare var confetti: any;
+import confetti from 'canvas-confetti';
 import QRCode from 'qrcode';
+import './src/styles/host.css';
 import jsQR from 'jsqr';
 import { registerSW } from 'virtual:pwa-register';
 import { initializeApp } from 'firebase/app';
@@ -6576,7 +6576,7 @@ Deseja MANTER o seu QR Code/Link atual para o público?
             const prizeText = winnerData.bingoType === 'Sorteio' ? winnerData.prize : `${appLabels[prizeLabelKey] || winnerData.bingoType} (${winnerData.prize})`;
             winnerCard.innerHTML = `<h4 class="text-lg font-bold text-gray-900 dark:text-white">${escapeHtml(winnerData.name)}</h4>
                                      <p class="text-sm font-semibold text-amber-500 dark:text-amber-300">${escapeHtml(prizeText)}</p>
-                                     <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${winnerData.gameNumber === 'Brinde' || winnerData.gameNumber === 'Leilão' ? '' : gamesData[winnerData.gameNumber]?.name || `Rodada ${winnerData.gameNumber}`}</p>`;
+                                     <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${escapeHtml(winnerData.gameNumber === 'Brinde' || winnerData.gameNumber === 'Leilão' ? '' : gamesData[winnerData.gameNumber]?.name || `Rodada ${winnerData.gameNumber}`)}</p>`;
             
             winnerCard.addEventListener('click', () => showWinnerEditModal(winnerData.id));
             return winnerCard;
@@ -7445,6 +7445,20 @@ function showRoundEditModal(gameNumber: string) {
             });
         }
 
+        // CSS do Tailwind (gerado no build) para a janela de impressão das
+        // cartelas. Antes essa janela carregava o Tailwind de um CDN externo.
+        function tailwindCssForPrint(): string {
+            let css = '';
+            for (const sheet of Array.from(document.styleSheets)) {
+                try {
+                    if (sheet.media && sheet.media.mediaText.includes('print')) continue;
+                    const text = Array.from(sheet.cssRules).map((r) => r.cssText).join('\n');
+                    if (text.includes('--tw-')) css += text + '\n';
+                } catch { /* folha de outro domínio: ignora */ }
+            }
+            return css.replace(/<\/style/gi, '<\\/style');
+        }
+
         // --- Gerador e Verificador de Cartelas ---
         function generateUUID() {
             return randomUUID();
@@ -7616,7 +7630,7 @@ function showRoundEditModal(gameNumber: string) {
                 <html>
                     <head>
                         <title>${escapeHtml(title)}</title>
-                        <script src="https://cdn.tailwindcss.com"></script>
+                        <style>${tailwindCssForPrint()}</style>
                         <style>
                             @media print {
                                 body { -webkit-print-color-adjust: exact; print-color-adjust: exact; margin: 0; padding: 0; }
@@ -9794,8 +9808,9 @@ function showRoundEditModal(gameNumber: string) {
                                 <p class="font-bold">O PrêmioShow está 100% Atualizado!</p>
                                 <p class="text-xs text-emerald-100">Versão v${currentVersion} em execução com todos os recursos mais recentes.</p>
                             </div>
-                            <button class="ml-2 text-white/80 hover:text-white font-bold text-lg leading-none cursor-pointer" onclick="this.parentElement.remove()">✕</button>
+                            <button class="ml-2 text-white/80 hover:text-white font-bold text-lg leading-none cursor-pointer" data-close-toast aria-label="Fechar aviso">✕</button>
                         `;
+                        toast.querySelector('[data-close-toast]')?.addEventListener('click', () => toast?.remove());
                         setTimeout(() => {
                             toast?.remove();
                         }, 4000);
@@ -9829,8 +9844,9 @@ function showRoundEditModal(gameNumber: string) {
                         <p class="font-bold">PrêmioShow Atualizado para a v${currentVersion}!</p>
                         <p class="text-sky-100 text-[11px]">Você está utilizando a versão mais recente do sistema.</p>
                     </div>
-                    <button class="ml-2 text-white/80 hover:text-white font-black text-lg leading-none cursor-pointer" onclick="this.parentElement.remove()">✕</button>
+                    <button class="ml-2 text-white/80 hover:text-white font-black text-lg leading-none cursor-pointer" data-close-toast aria-label="Fechar aviso">✕</button>
                 `;
+                toast.querySelector('[data-close-toast]')?.addEventListener('click', () => toast.remove());
                 document.body.appendChild(toast);
                 setTimeout(() => toast.remove(), 6000);
             }

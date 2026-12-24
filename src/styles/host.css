@@ -1,0 +1,4 @@
+@config "../../tailwind.host.config.js";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
