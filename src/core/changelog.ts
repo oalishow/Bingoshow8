@@ -1,5 +1,11 @@
 // Histórico de versões do app (valor inicial de appStore.state.versionHistory).
-export const versionHistory = `**v8.1 (Atual)**
+export const versionHistory = `**v8.2 (Atual)**
+- **TEXTOS PROTEGIDOS:** Nomes de ganhadores, prêmios, rodadas, patrocinadores, cardápio e rótulos passam a ser mostrados sempre como texto, nos dois painéis e nas cartelas impressas. Um nome com código não consegue mais alterar o painel nem o telão.
+- **SORTEIO MAIS SEGURO:** Os números, os brindes e os códigos das cartelas agora são sorteados com o gerador criptográfico do navegador, impossível de prever.
+- **PEDIDOS DE BINGO SOB CONTROLE:** Cada celular ou cartela digital manda no máximo um pedido de BINGO por minuto. "Bloquear Jogador" passa a valer mesmo se a pessoa recarregar a página.
+- **FUNCIONA MELHOR SEM INTERNET:** O visual, o confete e o leitor de QR agora vêm junto com o aplicativo, sem depender de sites externos.
+
+**v8.1**
 - **MODO ENSAIO:** Novo botão "🎭 Modo Ensaio" no menu lateral. Ele cria uma cópia do evento atual para a equipe treinar à vontade: nada do que é feito no ensaio altera o evento real nem é enviado ao Painel do Público. Uma faixa roxa no topo avisa que o ensaio está ligado, e ao sair tudo volta exatamente como estava.
 - **SEGURANÇA DO ALERTA DE BINGO:** O alerta de "BINGO!" enviado pelo público passou a tratar nome, CPF e identificador apenas como texto, impedindo que alguém mal-intencionado interfira no painel do organizador.
 - **CPF PROTEGIDO NO TELÃO:** O alerta mostra só o meio do CPF (***.456.789-**). Um clique na linha revela o número completo para a conferência.
